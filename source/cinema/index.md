@@ -25,15 +25,15 @@ comments: false
       <button class="vw-mini-close" id="vw-pan-cfg-close">×</button>
     </div>
     <p class="vw-pan-help">
-      原理：通过你自己的 Cloudflare Worker 代理鉴权（密钥加密存在 Cloudflare 后台，绝不暴露给前端），点播视频时 Worker 直接返回 <code>HTTP 302</code> 跳转至 123 云盘官方高速 CDN，<strong>0 消耗博客服务器流量</strong>！<br>
-      遇到浏览器不兼容的 <code>MKV / H.265 / ASS 特效字幕</code> 番剧，点下方 <strong>PotPlayer / VLC / IINA</strong> 按钮即可把 302 直链一键丢给本地播放器 4K 满速硬解～
+      支持 <strong>123 云盘年费 / 会员官方 WebDAV（无需买开放平台！）</strong>：Worker 用加密机密里的 WebDAV 账号读取番剧目录，播放视频时直接返回 <code>HTTP 302</code> 跳转 123 官方高速 CDN，<strong>0 消耗博客流量</strong>！<br>
+      遇到浏览器放不了的 <code>MKV / H.265 / ASS 特效字幕</code> 番剧，点下方 <strong>PotPlayer / VLC / IINA</strong> 即可把 302 直链一键丢给本地播放器 4K 满速硬解～
     </p>
     <div class="vw-gb-row">
       <input class="vw-gb-input" id="vw-pan-endpoint" type="text" placeholder="Worker 接口地址（如 https://pan.eimoe.cn）">
       <input class="vw-gb-input" id="vw-pan-pass" type="password" placeholder="你的私人影院访问密码">
     </div>
     <div class="vw-gb-row">
-      <input class="vw-gb-input" id="vw-pan-root" type="text" placeholder="123 云盘番剧根目录 ID（默认 0 为网盘根目录）">
+      <input class="vw-gb-input" id="vw-pan-root" type="text" placeholder="123 盘番剧文件夹路径（如 /番剧，默认 /）">
       <div style="display:flex;gap:8px;align-items:center;">
         <button class="vw-like-btn" id="vw-pan-save" style="flex:1;">✓ 保存并拉取 123 番剧库</button>
         <button class="vw-share-btn" id="vw-pan-demo">切回演示库</button>
@@ -77,6 +77,12 @@ comments: false
       <div style="font-size:0.78rem;color:var(--vw-gold);margin-bottom:8px;">▸ 剧集列表（自动记忆上次播放进度）</div>
       <div class="vw-ep-grid" id="vw-ep-grid"></div>
     </div>
+  </div>
+
+  <!-- 面包屑目录返回条（远程多层番剧目录时显示） -->
+  <div id="vw-cinema-crumb" style="display:none;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;padding:8px 12px;background:rgba(155,93,229,0.12);border:1px dashed var(--vw-cyan);border-radius:4px;font-size:0.78rem;">
+    <span id="vw-crumb-path" style="color:var(--vw-cyan);">DIR // /</span>
+    <button class="vw-arcade-tab" id="vw-crumb-up" style="padding:4px 10px;font-size:0.74rem;">↩ 返回上一层</button>
   </div>
 
   <!-- 爆米花式海报墙 -->

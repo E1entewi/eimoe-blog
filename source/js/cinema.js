@@ -124,15 +124,19 @@
     var phMsg = shell.querySelector('#vw-ph-msg');
     var epGrid = shell.querySelector('#vw-ep-grid');
     var posterGrid = shell.querySelector('#vw-poster-grid');
+    var crumbBox = shell.querySelector('#vw-cinema-crumb');
+    var crumbPathEl = shell.querySelector('#vw-crumb-path');
+    var crumbUpBtn = shell.querySelector('#vw-crumb-up');
 
     var items = DEMO_LIBRARY.slice();
     var currentPlayUrl = '';
     var currentPlayKey = '';
+    var currentDirPath = '/';
     var cfg = loadCfg();
 
     if (cfg.endpoint) epInput.value = cfg.endpoint;
     if (cfg.pass) passInput.value = cfg.pass;
-    if (cfg.rootId) rootInput.value = cfg.rootId;
+    if (cfg.rootPath) rootInput.value = cfg.rootPath;
 
     // 播放进度记忆
     videoEl.addEventListener('timeupdate', function () {
@@ -199,19 +203,26 @@
     }
 
     async function openSeries(item) {
-      theaterView.classList.add('is-open');
-      theaterView.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-      // 如果来自远程 123 云盘文件夹，动态拉取集数列表
+      // 如果来自远程 123 云盘 WebDAV 文件夹：先检查里面是视频剧集还是还有子目录
       if (item.remote && item.isFolder) {
-        thTitle.textContent = item.name;
-        thEpName.textContent = '正在向 123 云盘拉取剧集目录...';
-        epGrid.innerHTML = '<span style="font-size:0.78rem;color:var(--vw-cyan);">LOADING...</span>';
+        modeLabel.textContent = '正在读取 123 云盘目录: ' + item.name + '...';
         try {
-          var list = await fetchPanList(item.fileId);
+          var list = await fetchPanList(item.path);
           var videos = list.filter(function (f) { return f.type === 0 && isVideoFile(f.filename); });
+          var folders = list.filter(function (f) { return f.type === 1; });
           videos.sort(function (a, b) { return naturalSort(a.filename, b.filename); });
+
+          // 如果该文件夹下主要是子目录且还没有直接视频，则进入下一层海报墙浏览
+          if (videos.length === 0 && folders.length > 0) {
+            currentDirPath = item.path;
+            applyRemoteFiles(list, item.path);
+            return;
+          }
+
+          theaterView.classList.add('is-open');
+          theaterView.scrollIntoView({ behavior: 'smooth', block: 'start' });
           if (videos.length === 0) {
+            thTitle.textContent = item.name;
             thEpName.textContent = '该目录下暂无视频文件';
             epGrid.innerHTML = '';
             return;
@@ -219,18 +230,23 @@
           var eps = videos.map(function (v) {
             return {
               name: v.filename.replace(/\.[^.]+$/, ''),
-              url: buildPlayUrl(v.fileId)
+              url: buildPlayUrl(v.path)
             };
           });
+          modeLabel.textContent = '123 WebDAV 302 已连接 // ' + item.name + ' (' + eps.length + ' 集)';
           renderEpisodes(item.name, eps);
         } catch (err) {
+          theaterView.classList.add('is-open');
+          thTitle.textContent = item.name;
           thEpName.textContent = '拉取失败：' + err.message;
         }
         return;
       }
 
+      theaterView.classList.add('is-open');
+      theaterView.scrollIntoView({ behavior: 'smooth', block: 'start' });
       if (item.remote && !item.isFolder) {
-        renderEpisodes(item.name, [{ name: item.name, url: buildPlayUrl(item.fileId) }]);
+        renderEpisodes(item.name, [{ name: item.name, url: buildPlayUrl(item.path) }]);
         return;
       }
 
@@ -274,58 +290,81 @@
       });
     }
 
-    function buildPlayUrl(fileId) {
+    function buildPlayUrl(filePath) {
       var ep = (cfg.endpoint || '').replace(/\/+$/, '');
-      return ep + '/api/play?fileId=' + encodeURIComponent(fileId) + '&pass=' + encodeURIComponent(cfg.pass || '');
+      return ep + '/api/play?path=' + encodeURIComponent(filePath) + '&pass=' + encodeURIComponent(cfg.pass || '');
     }
 
-    async function fetchPanList(parentFileId) {
+    async function fetchPanList(dirPath) {
       var ep = (cfg.endpoint || '').replace(/\/+$/, '');
-      var url = ep + '/api/list?parentFileId=' + encodeURIComponent(parentFileId || '0');
+      var url = ep + '/api/list?path=' + encodeURIComponent(dirPath || '/');
       var res = await fetch(url, {
         headers: { 'X-Cinema-Pass': cfg.pass || '' }
       });
-      if (!res.ok) throw new Error('HTTP ' + res.status + '（请检查接口地址与密码）');
+      if (!res.ok) throw new Error('HTTP ' + res.status + '（请检查 Worker 地址与访问密码）');
       var json = await res.json();
       if (json.code && json.code !== 0) throw new Error(json.message || '接口返回错误');
       return json.files || [];
     }
 
-    async function loadRemoteLibrary() {
+    function applyRemoteFiles(files, dirPath) {
+      var list = files.filter(function (f) { return f.type === 1 || isVideoFile(f.filename); });
+      list.sort(function (a, b) {
+        if (a.type !== b.type) return b.type - a.type;
+        return naturalSort(a.filename, b.filename);
+      });
+      items = list.map(function (f, i) {
+        return {
+          id: 'pan-' + i + '-' + f.filename,
+          path: f.path,
+          isFolder: f.type === 1,
+          remote: true,
+          name: f.filename.replace(/\.[^.]+$/, ''),
+          sub: f.type === 1 ? '番剧目录 · 点击进入' : '单集视频 · 302 直链',
+          tag: f.type === 1 ? 'SERIES' : 'VIDEO',
+          res: '123 302',
+          bg: POSTER_GRADS[i % POSTER_GRADS.length]
+        };
+      });
+      var root = cfg.rootPath || '/';
+      if (crumbBox) {
+        crumbBox.style.display = dirPath !== root ? 'flex' : 'none';
+        crumbPathEl.textContent = 'DIR // ' + dirPath;
+      }
+      modeLabel.textContent = '123 WebDAV 302 已连接 // 共 ' + items.length + ' 项';
+      renderGrid(searchInput.value);
+    }
+
+    async function loadRemoteLibrary(targetPath) {
       if (!cfg.endpoint) {
         items = DEMO_LIBRARY.slice();
-        modeLabel.textContent = '演示片库模式 // 待连接 123 云盘 302';
+        if (crumbBox) crumbBox.style.display = 'none';
+        modeLabel.textContent = '演示片库模式 // 待连接 123 云盘 WebDAV 302';
         renderGrid(searchInput.value);
         return;
       }
-      modeLabel.textContent = '正在连接 123 云盘 302 接口...';
+      var dir = targetPath || cfg.rootPath || '/';
+      currentDirPath = dir;
+      modeLabel.textContent = '正在连接 123 云盘 WebDAV 302...';
       try {
-        var files = await fetchPanList(cfg.rootId || '0');
-        var list = files.filter(function (f) { return f.type === 1 || isVideoFile(f.filename); });
-        list.sort(function (a, b) {
-          if (a.type !== b.type) return b.type - a.type;
-          return naturalSort(a.filename, b.filename);
-        });
-        items = list.map(function (f, i) {
-          return {
-            id: 'pan-' + f.fileId,
-            fileId: f.fileId,
-            isFolder: f.type === 1,
-            remote: true,
-            name: f.filename.replace(/\.[^.]+$/, ''),
-            sub: f.type === 1 ? '番剧目录 · 点击选集' : '单集视频 · 302 直链',
-            tag: f.type === 1 ? 'SERIES' : 'VIDEO',
-            res: '123 302',
-            bg: POSTER_GRADS[i % POSTER_GRADS.length]
-          };
-        });
-        modeLabel.textContent = '123 云盘 302 已连接 // 共 ' + items.length + ' 部番剧';
-        renderGrid(searchInput.value);
+        var files = await fetchPanList(dir);
+        applyRemoteFiles(files, dir);
       } catch (err) {
         modeLabel.textContent = '连接失败: ' + err.message;
         items = DEMO_LIBRARY.slice();
         renderGrid(searchInput.value);
       }
+    }
+
+    if (crumbUpBtn) {
+      crumbUpBtn.addEventListener('click', function () {
+        var root = (cfg.rootPath || '/').replace(/\/+$/, '') || '/';
+        var parts = currentDirPath.split('/').filter(Boolean);
+        parts.pop();
+        var parent = '/' + parts.join('/');
+        if (parent.length < root.length) parent = root;
+        loadRemoteLibrary(parent);
+      });
     }
 
     // 按钮交互
@@ -341,14 +380,16 @@
     });
 
     saveBtn.addEventListener('click', function () {
+      var rp = (rootInput.value || '/').trim() || '/';
+      if (rp[0] !== '/') rp = '/' + rp;
       cfg = {
         endpoint: (epInput.value || '').trim(),
         pass: (passInput.value || '').trim(),
-        rootId: (rootInput.value || '0').trim() || '0'
+        rootPath: rp
       };
       saveCfg(cfg);
       cfgPanel.classList.remove('is-open');
-      loadRemoteLibrary();
+      loadRemoteLibrary(rp);
     });
 
     demoBtn.addEventListener('click', function () {
