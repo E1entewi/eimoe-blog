@@ -495,12 +495,32 @@
     updateRemoteUI();
   }
 
+  /* ================================================================
+   * 像素蒸汽波 16x16 单色 SVG 图标库（彻底告别系统彩色 emoji）
+   * ================================================================ */
+  var PX_ICONS = {
+    tv: '<svg viewBox="0 0 16 16"><path d="M4 2h1v1h1v1h4V3h1V2h1v1h-1v1h3v9H2V4h3V3H4V2zm-1 3v7h10V5H3zm2 2h6v3H5V7z"/></svg>',
+    music: '<svg viewBox="0 0 16 16"><path d="M6 2h8v2H8v7a2.5 2.5 0 1 1-2-2.45V2zm6 3h2v6a2.5 2.5 0 1 1-2-2.45V5z"/></svg>',
+    viz: '<svg viewBox="0 0 16 16"><path d="M2 10h2v4H2zm3-4h2v8H5zm3-3h2v11H8zm3 5h2v6h-2zm3-2h1v8h-1z"/></svg>',
+    list: '<svg viewBox="0 0 16 16"><path d="M2 3h2v2H2zm4 0h8v2H6zM2 7h2v2H2zm4 0h8v2H6zm-4 4h2v2H2zm4 0h8v2H6z"/></svg>',
+    min: '<svg viewBox="0 0 16 16"><path d="M3 7h10v2H3z"/></svg>',
+    heartOff: '<svg viewBox="0 0 16 16"><path d="M3 3h3v1h1v1h2V4h1V3h3v1h1v4h-1v2h-1v1h-1v1h-1v1H9v1H7v-1H6v-1H5v-1H4v-1H3V8H2V4h1V3zm1 2v3h1v2h1v1h1v1h2v-1h1v-1h1V8h1V5h-2v1H9v1H7V6H6V5H4z"/></svg>',
+    heartOn: '<svg viewBox="0 0 16 16"><path d="M3 3h3v1h1v1h2V4h1V3h3v1h1v4h-1v2h-1v1h-1v1h-1v1H9v1H7v-1H6v-1H5v-1H4v-1H3V8H2V4h1V3z"/></svg>',
+    loop: '<svg viewBox="0 0 16 16"><path d="M11 2l3 2.5L11 7V5H4v3H2V3h9V2zM5 14l-3-2.5L5 9v2h7V8h2v5H5v1z"/></svg>',
+    prev: '<svg viewBox="0 0 16 16"><path d="M2 3h2v10H2V3zm10 0v10L5 8l7-5z"/></svg>',
+    next: '<svg viewBox="0 0 16 16"><path d="M12 3h2v10h-2V3zM4 3l7 5-7 5V3z"/></svg>',
+    play: '<svg viewBox="0 0 16 16"><path d="M4 2h2v1h2v1h2v1h2v2h1v2h-1v2h-2v1H8v1H6v1H4V2z"/></svg>',
+    pause: '<svg viewBox="0 0 16 16"><path d="M3 2h4v12H3V2zm6 0h4v12H9V2z"/></svg>',
+    volHigh: '<svg viewBox="0 0 16 16"><path d="M2 6h3l3-3h1v10H8l-3-3H2V6zm9 0h1v4h-1V6zm2-2h1v8h-1V4z"/></svg>',
+    volMute: '<svg viewBox="0 0 16 16"><path d="M2 6h3l3-3h1v10H8l-3-3H2V6zm9 0h1v1h1v1h1V7h1V6h1v1h-1v1h-1v1h1v1h1v1h-1v-1h-1V9h-1v1h-1v1h-1v-1h1V9h1V8h-1V7h-1V6z"/></svg>'
+  };
+
   function updateRemoteUI() {
     var ch = localStorage.getItem(STORAGE_CH) || 'neon';
     var crt = localStorage.getItem(STORAGE_CRT) || 'normal';
     var chLabel = ch === 'sunset' ? 'CH-02' : ch === 'matrix' ? 'CH-03' : 'CH-01';
     if (dockEls.remotePill) {
-      dockEls.remotePill.innerHTML = '<span class="vw-dock-dot"></span>' + chLabel + ' 📺';
+      dockEls.remotePill.innerHTML = '<span class="vw-dock-dot"></span><span>' + chLabel + '</span>' + PX_ICONS.tv;
     }
     if (!dockEls.remoteWin) return;
     var btns = dockEls.remoteWin.querySelectorAll('.vw-ch-btn');
@@ -520,12 +540,18 @@
     }
   }
 
+  function updateVolIcon() {
+    if (!dockEls.tapeWin) return;
+    var volBtn = dockEls.tapeWin.querySelector('#vw-vol-btn');
+    if (volBtn) volBtn.innerHTML = volumeValue <= 0.001 ? PX_ICONS.volMute : PX_ICONS.volHigh;
+  }
+
   function updateTapeUI() {
     var track = TAPE_TRACKS[currentTrackIdx];
     if (dockEls.tapePill) {
       dockEls.tapePill.classList.toggle('is-playing', isPlaying);
       dockEls.tapePill.innerHTML =
-        '<span class="vw-dock-dot"></span>' + (isPlaying ? 'ON AIR ♫' : 'MUSIC ♫');
+        '<span class="vw-dock-dot"></span><span>' + (isPlaying ? 'ON AIR' : 'MUSIC') + '</span>' + PX_ICONS.music;
     }
     if (!dockEls.tapeWin) return;
     dockEls.tapeWin.classList.toggle('is-spinning', isPlaying);
@@ -541,14 +567,14 @@
     if (artistEl) artistEl.textContent = track.artist;
 
     var playBtn = dockEls.tapeWin.querySelector('#vw-tape-toggle');
-    if (playBtn) playBtn.textContent = isPlaying ? '❚❚' : '▶';
+    if (playBtn) playBtn.innerHTML = isPlaying ? PX_ICONS.pause : PX_ICONS.play;
 
     var loveKey = 'eimoe_love_track_' + track.id;
     var loved = localStorage.getItem(loveKey) === '1';
     var heartBtn = dockEls.tapeWin.querySelector('#vw-track-heart');
     if (heartBtn) {
       heartBtn.classList.toggle('is-loved', loved);
-      heartBtn.textContent = loved ? '♥' : '♡';
+      heartBtn.innerHTML = loved ? PX_ICONS.heartOn : PX_ICONS.heartOff;
     }
 
     var loopBtn = dockEls.tapeWin.querySelector('#vw-tape-loop');
@@ -556,6 +582,8 @@
       loopBtn.classList.toggle('is-active', loopSingle);
       loopBtn.title = loopSingle ? '单曲循环（点此切换列表循环）' : '列表循环（点此切换单曲循环）';
     }
+
+    updateVolIcon();
 
     var plItems = dockEls.tapeWin.querySelectorAll('.vw-pl-item');
     plItems.forEach(function (el, idx) {
@@ -605,10 +633,10 @@
           '<div class="vw-player-right">' +
             '<div class="vw-player-topbar">' +
               '<div class="vw-player-pillbar">' +
-                '<button class="vw-pill-ico is-on" id="vw-btn-viz" title="开关封面霓虹频谱">≋</button>' +
-                '<button class="vw-pill-ico" id="vw-btn-playlist" title="展开/收起歌单">☰</button>' +
+                '<button class="vw-pill-ico is-on" id="vw-btn-viz" title="开关封面霓虹频谱">' + PX_ICONS.viz + '</button>' +
+                '<button class="vw-pill-ico" id="vw-btn-playlist" title="展开/收起歌单">' + PX_ICONS.list + '</button>' +
                 '<span class="vw-pill-sep"></span>' +
-                '<button class="vw-pill-ico" data-close="tape" title="最小化收起">—</button>' +
+                '<button class="vw-pill-ico" data-close="tape" title="最小化收起">' + PX_ICONS.min + '</button>' +
               '</div>' +
             '</div>' +
             '<div class="vw-player-title-row">' +
@@ -616,7 +644,7 @@
                 '<div class="vw-player-title" id="vw-track-title">Midnight Frequency 1995</div>' +
                 '<div class="vw-player-artist" id="vw-track-artist">EiMoe Vaporwave Radio</div>' +
               '</div>' +
-              '<button class="vw-player-heart" id="vw-track-heart" title="收藏这首">♡</button>' +
+              '<button class="vw-player-heart" id="vw-track-heart" title="收藏这首">' + PX_ICONS.heartOff + '</button>' +
             '</div>' +
             '<div class="vw-player-progress-row">' +
               '<span class="vw-player-time" id="vw-time-cur">0:00</span>' +
@@ -624,11 +652,11 @@
               '<span class="vw-player-time" id="vw-time-dur">∞ LIVE</span>' +
             '</div>' +
             '<div class="vw-player-controls">' +
-              '<button class="vw-ctrl-icon" id="vw-tape-loop" title="切换循环模式">↻</button>' +
-              '<button class="vw-ctrl-icon" id="vw-tape-prev" title="上一首">⏮</button>' +
-              '<button class="vw-play-circle" id="vw-tape-toggle" title="播放 / 暂停">▶</button>' +
-              '<button class="vw-ctrl-icon" id="vw-tape-next" title="下一首">⏭</button>' +
-              '<button class="vw-ctrl-icon" id="vw-vol-btn" title="调节音量">🔊</button>' +
+              '<button class="vw-ctrl-icon" id="vw-tape-loop" title="切换循环模式">' + PX_ICONS.loop + '</button>' +
+              '<button class="vw-ctrl-icon" id="vw-tape-prev" title="上一首">' + PX_ICONS.prev + '</button>' +
+              '<button class="vw-play-circle" id="vw-tape-toggle" title="播放 / 暂停">' + PX_ICONS.play + '</button>' +
+              '<button class="vw-ctrl-icon" id="vw-tape-next" title="下一首">' + PX_ICONS.next + '</button>' +
+              '<button class="vw-ctrl-icon" id="vw-vol-btn" title="调节音量">' + PX_ICONS.volHigh + '</button>' +
               '<div class="vw-vol-popover" id="vw-vol-pop">' +
                 '<input id="vw-tape-vol-slider" type="range" min="0" max="100" value="40">' +
               '</div>' +
@@ -639,8 +667,8 @@
       '</div>' +
 
       '<div class="vw-dock-pills">' +
-        '<button class="vw-dock-btn" id="vw-pill-remote" title="切换电视频道与特效"><span class="vw-dock-dot"></span>CH-01 📺</button>' +
-        '<button class="vw-dock-btn" id="vw-pill-tape" title="打开蒸汽波迷你音乐卡片"><span class="vw-dock-dot"></span>MUSIC ♫</button>' +
+        '<button class="vw-dock-btn" id="vw-pill-remote" title="切换电视频道与特效"><span class="vw-dock-dot"></span><span>CH-01</span>' + PX_ICONS.tv + '</button>' +
+        '<button class="vw-dock-btn" id="vw-pill-tape" title="打开蒸汽波迷你音乐卡片"><span class="vw-dock-dot"></span><span>MUSIC</span>' + PX_ICONS.music + '</button>' +
       '</div>';
 
     document.body.appendChild(wrap);
@@ -752,6 +780,7 @@
       if (masterGain && audioCtx) {
         masterGain.gain.setTargetAtTime(volumeValue, audioCtx.currentTime, 0.04);
       }
+      updateVolIcon();
     });
 
     // 点击进度条拖动（播真实 MP3 时可精确跳转）

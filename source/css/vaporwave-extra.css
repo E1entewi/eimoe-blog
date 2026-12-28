@@ -581,6 +581,31 @@ html[data-vw-channel='matrix'] .vw-player-heart {
   transform: scale(0.96);
 }
 
+.vw-dock-btn svg,
+.vw-pill-ico svg,
+.vw-ctrl-icon svg,
+.vw-play-circle svg,
+.vw-player-heart svg {
+  display: block;
+  fill: currentColor;
+  shape-rendering: crispEdges;
+}
+
+.vw-dock-btn svg { width: 14px; height: 14px; }
+.vw-pill-ico svg { width: 13px; height: 13px; }
+.vw-ctrl-icon svg { width: 16px; height: 16px; }
+.vw-play-circle svg { width: 16px; height: 16px; }
+.vw-player-heart svg { width: 17px; height: 17px; }
+
+.vw-ctrl-icon:hover svg,
+.vw-pill-ico:hover svg {
+  filter: drop-shadow(0 0 6px rgba(0, 245, 212, 0.7));
+}
+
+.vw-player-heart.is-loved svg {
+  filter: drop-shadow(0 0 8px rgba(0, 245, 212, 0.9));
+}
+
 /* 悬浮弹出小音量栏 */
 .vw-vol-popover {
   position: absolute;
