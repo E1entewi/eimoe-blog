@@ -95,7 +95,7 @@ comments: false
       <span style="margin-left:6px;">本地硬解 (MKV/内封ASS)：</span>
       <button class="vw-arcade-tab" id="vw-ext-pot" style="padding:4px 10px;font-size:0.74rem;">▶ PotPlayer</button>
       <button class="vw-arcade-tab" id="vw-ext-vlc" style="padding:4px 10px;font-size:0.74rem;">▶ VLC</button>
-      <button class="vw-arcade-tab" id="vw-ext-iina" style="padding:4px 10px;font-size:0.74rem;">▶ IINA</button>
+      <button class="vw-arcade-tab" id="vw-ext-m3u" style="padding:4px 10px;font-size:0.74rem;">📼 导出整季 .m3u</button>
       <button class="vw-arcade-tab" id="vw-ext-copy" style="padding:4px 10px;font-size:0.74rem;">⧉ 复制 302 直链</button>
     </div>
 

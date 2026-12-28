@@ -277,6 +277,7 @@
     var currentPlayUrl = '';
     var currentPlayKey = '';
     var currentSeriesItem = null;
+    var currentSeriesEps = [];
     var currentDirPath = '/';
     var currentSubBlobUrl = null;
     var scrapeGeneration = 0;
@@ -576,6 +577,7 @@
     }
 
     function renderEpisodes(seriesItem, eps) {
+      currentSeriesEps = eps || [];
       var seriesTitle = seriesItem.displayName || seriesItem.name;
       renderMetaBanner(seriesItem, eps.length);
 
@@ -853,14 +855,37 @@
 
     searchInput.addEventListener('input', function () { renderGrid(searchInput.value); });
 
-    function launchExternal(prefix) {
+    function launchExternal(prefix, btnEl, appName) {
       if (!currentPlayUrl) { alert('请先选择一部真实 123 云盘剧集或粘贴视频直链～'); return; }
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(currentPlayUrl).catch(function () {});
+      }
+      var old = btnEl.textContent;
+      btnEl.textContent = '已尝试唤起并复制直链';
+      setTimeout(function () { btnEl.textContent = old; }, 2200);
+      modeLabel.textContent = '已尝试唤起 ' + appName + '（若未安装或未注册协议，可装 PotPlayer 后按 Ctrl+U 粘贴刚复制的 302 直链）';
       window.location.href = prefix + currentPlayUrl;
     }
 
-    shell.querySelector('#vw-ext-pot').addEventListener('click', function () { launchExternal('potplayer://'); });
-    shell.querySelector('#vw-ext-vlc').addEventListener('click', function () { launchExternal('vlc://'); });
-    shell.querySelector('#vw-ext-iina').addEventListener('click', function () { launchExternal('iina://weblink?url='); });
+    shell.querySelector('#vw-ext-pot').addEventListener('click', function () { launchExternal('potplayer://', this, 'PotPlayer'); });
+    shell.querySelector('#vw-ext-vlc').addEventListener('click', function () { launchExternal('vlc://', this, 'VLC'); });
+    shell.querySelector('#vw-ext-m3u').addEventListener('click', function () {
+      var valid = (currentSeriesEps || []).filter(function (e) { return !!e.url; });
+      if (valid.length === 0) { alert('请先点开一部真实 123 云盘番剧再导出播放列表～'); return; }
+      var title = (currentSeriesItem && (currentSeriesItem.displayName || currentSeriesItem.name)) || 'EiMoe_Playlist';
+      var lines = ['#EXTM3U'];
+      valid.forEach(function (ep, idx) {
+        var info = parseEpisodeInfo(ep.raw || ep.name, idx);
+        lines.push('#EXTINF:-1,' + title + ' - ' + info.label);
+        lines.push(ep.url);
+      });
+      var blob = new Blob([lines.join('\n')], { type: 'audio/x-mpegurl; charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = title.replace(/[\\/:*?"<>|]/g, '_') + '.m3u';
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    });
     shell.querySelector('#vw-ext-copy').addEventListener('click', function () {
       if (!currentPlayUrl) { alert('当前为演示占位，还没有真实 302 直链哦～'); return; }
       if (navigator.clipboard) {
