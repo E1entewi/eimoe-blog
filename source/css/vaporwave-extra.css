@@ -1161,7 +1161,199 @@ html[data-vw-channel='matrix'] .vw-player-heart {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(9, 5, 20, 0.18) 0%, rgba(9, 5, 20, 0.08) 45%, rgba(9, 5, 20, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(9, 5, 20, 0.25) 0%, rgba(9, 5, 20, 0.05) 45%, rgba(9, 5, 20, 0.94) 100%);
+  z-index: 1;
+}
+
+.vw-poster-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vw-poster-card:hover .vw-poster-img {
+  transform: scale(1.06);
+}
+
+.vw-poster-edit {
+  position: absolute;
+  right: 8px;
+  top: 34px;
+  z-index: 4;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  border: 1px solid var(--vw-cyan);
+  background: rgba(9, 5, 20, 0.82);
+  color: var(--vw-cyan);
+  font-size: 0.72rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.18s ease, background 0.18s ease;
+}
+
+.vw-poster-card:hover .vw-poster-edit {
+  opacity: 1;
+}
+
+.vw-poster-edit:hover {
+  background: var(--vw-pink);
+  color: #ffffff;
+}
+
+/* 爆米花式番剧详情头卡 */
+.vw-meta-banner {
+  display: flex;
+  gap: 16px;
+  padding: 12px;
+  background: rgba(155, 93, 229, 0.12);
+  border: 1px solid rgba(0, 245, 212, 0.32);
+  border-radius: 6px;
+}
+
+.vw-meta-poster {
+  width: 96px;
+  height: 136px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 3px 3px 0 rgba(255, 42, 133, 0.4);
+}
+
+.vw-meta-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vw-meta-title-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vw-meta-cn {
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+.vw-meta-score {
+  padding: 2px 7px;
+  font-size: 0.74rem;
+  color: #090514;
+  background: var(--vw-gold);
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+.vw-meta-sub {
+  font-size: 0.74rem;
+  color: var(--vw-cyan);
+}
+
+.vw-meta-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.vw-meta-tags span {
+  font-size: 0.68rem;
+  padding: 1px 6px;
+  border: 1px solid rgba(255, 42, 133, 0.5);
+  color: #ffd0e8;
+  border-radius: 2px;
+}
+
+.vw-meta-summary {
+  margin: 0;
+  font-family: 'Microsoft YaHei', sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: #d7c7f5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 集数按钮与底部观看进度细条 */
+.vw-ep-btn {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 8px 10px 10px;
+  font-family: var(--vw-font-pixel);
+  font-size: 0.76rem;
+  color: #eee6ff;
+  background: rgba(155, 93, 229, 0.16);
+  border: 1px solid rgba(0, 245, 212, 0.32);
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.vw-ep-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+
+.vw-ep-badge {
+  font-size: 0.6rem;
+  padding: 1px 4px;
+  border-radius: 2px;
+  background: rgba(9, 5, 20, 0.7);
+  color: var(--vw-cyan);
+  border: 1px solid rgba(0, 245, 212, 0.4);
+}
+
+.vw-ep-prog {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.vw-ep-prog > i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--vw-cyan), var(--vw-pink));
+}
+
+/* 字幕选择器与清晰描边字幕显示 */
+.vw-sub-select {
+  max-width: 190px;
+  padding: 4px 8px;
+  font-family: var(--vw-font-pixel);
+  font-size: 0.74rem;
+  color: var(--vw-cyan);
+  background: rgba(12, 6, 28, 0.9);
+  border: 1px solid rgba(0, 245, 212, 0.45);
+  border-radius: 4px;
+}
+
+#vw-video::cue {
+  color: #ffffff;
+  background: rgba(9, 5, 20, 0.65);
+  text-shadow: 0 2px 6px #000000, 0 0 2px #000000;
+  font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  font-size: 1.05em;
 }
 
 .vw-poster-badges {

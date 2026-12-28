@@ -13,6 +13,7 @@ comments: false
     </div>
     <div class="vw-cinema-tools">
       <input class="vw-cinema-search" id="vw-cinema-search" type="text" placeholder="搜索番剧名称...">
+      <button class="vw-arcade-tab" id="vw-btn-rescrape" style="padding:6px 12px;font-size:0.78rem;">↻ 重新刮削</button>
       <button class="vw-arcade-tab" id="vw-btn-quick-play" style="padding:6px 12px;font-size:0.78rem;">▶ 直链速播</button>
       <button class="vw-arcade-tab is-active" id="vw-btn-pan-cfg" style="padding:6px 12px;font-size:0.78rem;">⚙ 连接 123 云盘</button>
     </div>
@@ -52,7 +53,24 @@ comments: false
         <div class="vw-theater-title" id="vw-th-title">正在播放</div>
         <div style="font-size:0.74rem;color:#b4a3d8;margin-top:3px;" id="vw-th-ep-name">选择下方剧集开始播放</div>
       </div>
-      <button class="vw-share-btn" id="vw-th-close">✕ 返回海报墙</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="vw-arcade-tab" id="vw-th-rescrape" style="padding:6px 12px;font-size:0.76rem;">✎ 修正刮削</button>
+        <button class="vw-share-btn" id="vw-th-close">✕ 返回海报墙</button>
+      </div>
+    </div>
+
+    <!-- 爆米花式番剧元数据详情条（自动刮削填充） -->
+    <div class="vw-meta-banner" id="vw-meta-banner" style="display:none;">
+      <img class="vw-meta-poster" id="vw-meta-poster" referrerpolicy="no-referrer" alt="poster">
+      <div class="vw-meta-info">
+        <div class="vw-meta-title-line">
+          <span class="vw-meta-cn" id="vw-meta-cn"></span>
+          <span class="vw-meta-score" id="vw-meta-score"></span>
+        </div>
+        <div class="vw-meta-sub" id="vw-meta-sub"></div>
+        <div class="vw-meta-tags" id="vw-meta-tags"></div>
+        <p class="vw-meta-summary" id="vw-meta-summary"></p>
+      </div>
     </div>
 
     <div class="vw-video-frame">
@@ -66,10 +84,18 @@ comments: false
     </div>
 
     <div class="vw-ext-players">
-      <span>MKV / ASS 字幕推荐外呼本地播放器：</span>
+      <span>字幕：</span>
+      <select class="vw-sub-select" id="vw-sub-select">
+        <option value="">无外挂字幕</option>
+      </select>
+      <label class="vw-arcade-tab" style="padding:4px 10px;font-size:0.74rem;cursor:pointer;">
+        📂 导入本地字幕
+        <input id="vw-sub-file" type="file" accept=".vtt,.srt,.ass,.ssa" style="display:none;">
+      </label>
+      <span style="margin-left:6px;">本地硬解 (MKV/内封ASS)：</span>
       <button class="vw-arcade-tab" id="vw-ext-pot" style="padding:4px 10px;font-size:0.74rem;">▶ PotPlayer</button>
       <button class="vw-arcade-tab" id="vw-ext-vlc" style="padding:4px 10px;font-size:0.74rem;">▶ VLC</button>
-      <button class="vw-arcade-tab" id="vw-ext-iina" style="padding:4px 10px;font-size:0.74rem;">▶ IINA (Mac)</button>
+      <button class="vw-arcade-tab" id="vw-ext-iina" style="padding:4px 10px;font-size:0.74rem;">▶ IINA</button>
       <button class="vw-arcade-tab" id="vw-ext-copy" style="padding:4px 10px;font-size:0.74rem;">⧉ 复制 302 直链</button>
     </div>
 

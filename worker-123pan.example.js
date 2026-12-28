@@ -205,6 +205,101 @@ export default {
         return new Response(`WebDAV 播放获取失败 (HTTP ${res.status})`, { status: res.status, headers });
       }
 
+      // 3. Bangumi 番剧元数据自动刮削（免 API Key）：GET /api/scrape?q=葬送的芙莉莲
+      if (url.pathname === '/api/scrape') {
+        const q = (url.searchParams.get('q') || '').trim();
+        if (!q) {
+          return new Response(JSON.stringify({ code: 400, message: '缺少搜索关键词 q' }), {
+            status: 400,
+            headers: { ...headers, 'Content-Type': 'application/json; charset=utf-8' }
+          });
+        }
+
+        const bgmSearch = async (onlyAnime) => {
+          const body = { keyword: q, sort: 'match' };
+          if (onlyAnime) body.filter = { type: [2] };
+          const r = await fetch('https://api.bgm.tv/v0/search/subjects?limit=3', {
+            method: 'POST',
+            headers: {
+              'User-Agent': 'EiMoeCinema/1.0 (https://eimoe.cn)',
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(body)
+          });
+          if (!r.ok) return null;
+          const j = await r.json();
+          return (j && Array.isArray(j.data) && j.data.length > 0) ? j.data[0] : null;
+        };
+
+        let hit = await bgmSearch(true);
+        if (!hit) hit = await bgmSearch(false);
+
+        if (!hit) {
+          return new Response(JSON.stringify({ code: 0, meta: null }), {
+            headers: { ...headers, 'Content-Type': 'application/json; charset=utf-8' }
+          });
+        }
+
+        const imgs = hit.images || {};
+        const meta = {
+          id: hit.id,
+          title: hit.name_cn || hit.name || q,
+          originalTitle: hit.name || '',
+          cover: imgs.large || imgs.common || imgs.medium || '',
+          score: hit.rating && hit.rating.score ? Number(hit.rating.score).toFixed(1) : '',
+          year: hit.date ? String(hit.date).slice(0, 4) : '',
+          eps: hit.eps || hit.total_episodes || 0,
+          summary: (hit.summary || '').trim(),
+          tags: Array.isArray(hit.tags) ? hit.tags.slice(0, 4).map((t) => t.name) : []
+        };
+
+        return new Response(JSON.stringify({ code: 0, meta }), {
+          headers: {
+            ...headers,
+            'Content-Type': 'application/json; charset=utf-8',
+            'Cache-Control': 'public, max-age=86400'
+          }
+        });
+      }
+
+      // 4. 外挂字幕文本拉取（自动跟随 302 并透传 CORS，支持 .vtt / .srt / .ass）：GET /api/sub?path=...
+      if (url.pathname === '/api/sub') {
+        const subPath = url.searchParams.get('path');
+        if (!subPath) {
+          return new Response('Missing path', { status: 400, headers });
+        }
+        const target = baseDav + encodeWebDavPath(subPath);
+        // 先拿 302 直链，再不带 WebDAV Authorization 头拉取 CDN 文本（避免 123 CDN 拒绝多余 Auth 头）
+        const step1 = await fetch(target, {
+          method: 'GET',
+          headers: { 'Authorization': auth },
+          redirect: 'manual'
+        });
+        let subRes = step1;
+        const loc = step1.headers.get('Location');
+        if (step1.status >= 300 && step1.status < 400 && loc) {
+          subRes = await fetch(loc, { method: 'GET' });
+        }
+        if (!subRes.ok) {
+          return new Response(`字幕拉取失败 (HTTP ${subRes.status})`, { status: subRes.status, headers });
+        }
+        const buf = await subRes.arrayBuffer();
+        const bytes = new Uint8Array(buf);
+        let text = '';
+        if (bytes.length >= 2 && bytes[0] === 0xff && bytes[1] === 0xfe) {
+          text = new TextDecoder('utf-16le').decode(bytes);
+        } else if (bytes.length >= 2 && bytes[0] === 0xfe && bytes[1] === 0xff) {
+          text = new TextDecoder('utf-16be').decode(bytes);
+        } else {
+          text = new TextDecoder('utf-8').decode(bytes);
+        }
+        return new Response(text, {
+          status: 200,
+          headers: { ...headers, 'Content-Type': 'text/plain; charset=utf-8' }
+        });
+      }
+
       return new Response('EiMoe 123Pan WebDAV 302 Cinema Worker Online', { status: 200, headers });
     } catch (err) {
       return new Response(JSON.stringify({ code: 500, message: err.message }), {
