@@ -8,8 +8,10 @@
   --vw-cyan: #00f5d4;
   --vw-purple: #9b5de5;
   --vw-gold: #ffbe0b;
-  --vw-font-display: 'Orbitron', 'Segoe UI', 'Microsoft YaHei', sans-serif;
-  --vw-font-mono: 'Share Tech Mono', 'Consolas', 'Courier New', monospace;
+  /* 像素蒸汽波双语字体栈：英文 8-bit 像素 + 简体中文完整 12px 缝合像素，彻底告别宋体 */
+  --vw-font-display: 'Press Start 2P', 'Fusion Pixel 12px Proportional SC', sans-serif;
+  --vw-font-pixel: 'Silkscreen', 'Fusion Pixel 12px Proportional SC', sans-serif;
+  --vw-font-mono: 'Silkscreen', 'Fusion Pixel 12px Proportional SC', sans-serif;
 
   /* 亮色模式：梦幻马卡龙粉青蒸汽波（拒绝平庸白底） */
   --vw-bg-base: #f7ecff;
@@ -114,8 +116,9 @@ body::after {
 
 #nav .site-name {
   font-family: var(--vw-font-display);
-  font-weight: 800;
-  letter-spacing: 0.14em;
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   background: linear-gradient(90deg, #00f5d4 0%, #f5d0fe 48%, #ff2a85 100%);
   -webkit-background-clip: text;
@@ -126,9 +129,9 @@ body::after {
 }
 
 #nav .menus_items .site-page {
-  font-family: var(--vw-font-mono), 'Microsoft YaHei', sans-serif;
-  letter-spacing: 0.06em;
-  font-weight: 600;
+  font-family: var(--vw-font-pixel);
+  letter-spacing: 0.1em;
+  font-weight: 400;
 }
 
 #nav .menus_items .site-page::after {
@@ -169,49 +172,56 @@ body::after {
   z-index: 2;
 }
 
-/* RGB 双色立体色散 + 微妙故障律动标题 */
+/* RGB 双色立体色散 + 微妙故障律动 8-bit 像素大标题 */
 #page-header.full_page #site-title {
   font-family: var(--vw-font-display) !important;
-  font-size: clamp(2.8rem, 7vw, 5.2rem) !important;
-  font-weight: 800 !important;
-  letter-spacing: 0.22em;
+  font-size: clamp(2.2rem, 5.8vw, 4.2rem) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: #ffffff !important;
   text-shadow:
-    -3px 0 0 rgba(0, 245, 212, 0.92),
-    3px 0 0 rgba(255, 42, 133, 0.92),
+    -4px 0 0 rgba(0, 245, 212, 0.92),
+    4px 0 0 rgba(255, 42, 133, 0.92),
     0 0 26px rgba(155, 93, 229, 0.8),
     0 8px 30px rgba(9, 5, 20, 0.85) !important;
   animation: vwGlitchBreath 5.5s infinite;
 }
 
-/* 复古终端磨砂副标题胶囊条 */
+/* 复古终端磨砂像素副标题胶囊条 */
 #page-header.full_page #site-subtitle {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 18px;
-  padding: 10px 22px;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 11px 24px;
   border-radius: 4px;
-  background: rgba(12, 7, 28, 0.68);
-  border: 1px solid rgba(0, 245, 212, 0.55);
+  background: rgba(12, 7, 28, 0.72);
+  border: 1px solid rgba(0, 245, 212, 0.62);
   box-shadow:
-    4px 4px 0 rgba(255, 42, 133, 0.52),
-    inset 0 0 18px rgba(0, 245, 212, 0.12);
+    4px 4px 0 rgba(255, 42, 133, 0.6),
+    inset 0 0 18px rgba(0, 245, 212, 0.14);
   backdrop-filter: blur(10px);
-  font-family: var(--vw-font-mono), 'Microsoft YaHei', sans-serif !important;
-  font-size: 1.05rem !important;
-  letter-spacing: 0.08em;
+  font-family: var(--vw-font-pixel) !important;
+  font-size: 1rem !important;
+  letter-spacing: 0.16em;
   color: #f8f5ff !important;
+}
+
+#page-header.full_page #site-subtitle #subtitle,
+#page-header.full_page #site-subtitle .typed-cursor {
+  font-family: var(--vw-font-pixel) !important;
+  text-shadow: 0 0 10px rgba(0, 245, 212, 0.45);
 }
 
 #page-header.full_page #site-subtitle::before {
   content: 'REC ●';
-  font-family: var(--vw-font-mono);
+  font-family: var(--vw-font-pixel);
   font-size: 0.82rem;
   font-weight: 700;
-  color: var(--vw-pink);
-  text-shadow: 0 0 10px var(--vw-pink);
+  letter-spacing: 0.08em;
+  color: #ff4794;
+  text-shadow: 0 0 10px #ff2a85, 0 0 18px rgba(255, 42, 133, 0.75);
   animation: vwBlink 1.3s steps(2, start) infinite;
 }
 
@@ -361,8 +371,9 @@ body::after {
 }
 
 #recent-posts .recent-post-item .recent-post-info .article-title {
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-family: var(--vw-font-pixel);
+  font-weight: 400;
+  letter-spacing: 0.06em;
   color: var(--vw-text) !important;
   transition: color 0.25s ease, text-shadow 0.25s ease;
 }
@@ -373,7 +384,7 @@ body::after {
 }
 
 #recent-posts .recent-post-item .article-meta-wrap {
-  font-family: var(--vw-font-mono), 'Microsoft YaHei', sans-serif;
+  font-family: var(--vw-font-pixel);
   color: var(--vw-text-muted) !important;
 }
 
@@ -398,9 +409,10 @@ body::after {
 
 #aside-content .card-info .author-info-name {
   font-family: var(--vw-font-display);
-  font-weight: 800;
+  font-size: 1.1rem;
+  font-weight: 400;
   letter-spacing: 0.14em;
-  margin-top: 8px;
+  margin-top: 12px;
   background: linear-gradient(90deg, var(--vw-cyan), #f0abfc, var(--vw-pink));
   -webkit-background-clip: text;
   background-clip: text;
@@ -415,9 +427,9 @@ body::after {
 /* 像素立体硬阴影 GitHub 按钮 */
 #aside-content .card-info #card-info-btn {
   border-radius: 4px !important;
-  font-family: var(--vw-font-mono), 'Microsoft YaHei', sans-serif;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-family: var(--vw-font-pixel);
+  font-weight: 400;
+  letter-spacing: 0.12em;
   background: linear-gradient(135deg, var(--vw-pink) 0%, #9b5de5 100%) !important;
   border: 1px solid rgba(255, 255, 255, 0.25);
   box-shadow: 4px 4px 0 var(--vw-cyan) !important;
@@ -440,9 +452,9 @@ body::after {
 
 /* 侧边栏标题与标签徽章 */
 #aside-content .item-headline {
-  font-family: var(--vw-font-mono), 'Microsoft YaHei', sans-serif;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-family: var(--vw-font-pixel);
+  font-weight: 400;
+  letter-spacing: 0.1em;
   border-bottom: 1px dashed var(--vw-border);
   padding-bottom: 8px;
   margin-bottom: 10px;
@@ -460,7 +472,7 @@ body::after {
   border-radius: 3px;
   border: 1px solid rgba(0, 245, 212, 0.35);
   background: rgba(155, 93, 229, 0.12);
-  font-family: var(--vw-font-mono), 'Microsoft YaHei', sans-serif;
+  font-family: var(--vw-font-pixel);
   font-size: 0.85em !important;
   color: var(--vw-text) !important;
   transition: all 0.2s ease;
@@ -475,6 +487,18 @@ body::after {
 }
 
 /* ==================== 7. 正文页、标题、引用块、代码块与友链 ==================== */
+#page-header.post-bg #post-info .post-title,
+#page-header.not-home-page #page-site-info #site-title,
+#article-container h1,
+#article-container h2,
+#article-container h3,
+#page .page-title,
+.flink h2,
+.flink .flink-list > .flink-list-item .flink-item-name {
+  font-family: var(--vw-font-pixel) !important;
+  letter-spacing: 0.06em;
+}
+
 #article-container h2 {
   padding-bottom: 8px;
   border-bottom: 1px solid transparent;

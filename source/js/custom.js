@@ -63,15 +63,15 @@
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) {
       if (
-        document.title.indexOf('ＮＯ ＳＩＧＮＡＬ') === -1 &&
-        document.title.indexOf('ＲＥＣＯＮＮＥＣＴＥＤ') === -1
+        document.title.indexOf('NO SIGNAL') === -1 &&
+        document.title.indexOf('RECONNECTED') === -1
       ) {
         originTitle = document.title;
       }
-      document.title = 'ＮＯ ＳＩＧＮＡＬ // 别走嘛~';
+      document.title = 'NO SIGNAL // 别走嘛~';
       clearTimeout(titleTimer);
     } else {
-      document.title = 'ＲＥＣＯＮＮＥＣＴＥＤ ✨ EiMoe';
+      document.title = 'RECONNECTED ✨ EiMoe';
       clearTimeout(titleTimer);
       titleTimer = setTimeout(function () {
         document.title = originTitle;

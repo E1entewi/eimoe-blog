@@ -168,10 +168,10 @@ subtitle:
   source: false
   # If you close the typewriter effect, the subtitle will only show the first line of sub
   sub:
-    - ＥＩＭＯＥ // ＮＩＧＨＴ ＦＲＥＱＵＥＮＣＹ １９９５
-    - 在粉蓝色的梦境频道里，慢放每一个夜晚 🌴
-    - ＴＵＮＩＮＧ ＩＮＴＯ ＶＡＰＯＲＷＡＶＥ ＤＲＥＡＭＳ...
-    - 欢迎接入霓虹信号塔 · 记录日常、动漫与折腾灵感
+    - EIMOE // NIGHT FREQUENCY 1995
+    - 在粉蓝色的梦境频道里，慢放每一个夜晚
+    - TUNING INTO VAPORWAVE DREAMS...
+    - 欢迎接入霓虹信号塔 // 记录日常与折腾灵感
 
 # Article layout on the homepage
 # 1: Cover on the left, info on the right
@@ -295,7 +295,7 @@ aside:
     button:
       enable: true
       icon: fab fa-github
-      text: ＧＩＴＨＵＢ // 接入信号
+      text: GITHUB // 接入信号
       # 已设为宝宝的 GitHub 主页
       link: https://github.com/E1entewi
   card_announcement:
@@ -1079,7 +1079,8 @@ inject:
   head:
     - <link rel="preconnect" href="https://fonts.googleapis.com">
     - <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    - <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Share+Tech+Mono&display=swap">
+    - <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap">
+    - <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fusion-pixel-12px-proportional-sc/index.css">
     - <link rel="stylesheet" href="/css/custom.css">
   bottom:
     - <script defer src="/js/custom.js"></script>

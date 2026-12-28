@@ -5,7 +5,7 @@ date: 2026-12-29 01:12:00
 
 > `STATUS: ONLINE` // `FREQ: 1995 MHz` // `DOMAIN: eimoe.cn`
 
-欢迎接入 **ＥｉＭｏｅ (`eimoe.cn`)** 的午夜蒸汽波电台 🌴✨
+欢迎接入 **EiMoe (`eimoe.cn`)** 的午夜蒸汽波电台 🌴✨
 
 这里是一个基于 **Hexo** 深度定制、运行在 **Cloudflare 全球边缘网络** 上的零成本静态个人空间。
 
