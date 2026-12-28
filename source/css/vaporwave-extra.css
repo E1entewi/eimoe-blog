@@ -232,113 +232,427 @@ html[data-vw-crt='high'] body::after { opacity: 0.11 !important; }
   gap: 6px;
 }
 
-/* ==================== 3. 像素双滚轮磁带机 + 实时频谱 ==================== */
-.vw-cassette-deck {
-  background: linear-gradient(135deg, #251347 0%, #140b29 100%);
-  border: 1px solid rgba(255, 42, 133, 0.45);
-  border-radius: 4px;
-  padding: 10px;
-  margin-bottom: 10px;
+/* ==================== 3. 横向蒸汽波毛玻璃专辑卡片播放器 ==================== */
+.vw-player-card {
+  width: 376px;
+  max-width: calc(100vw - 24px);
+  padding: 14px;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  display: none;
+  color: #1c1030;
+  background: linear-gradient(
+    135deg,
+    rgba(244, 114, 182, 0.88) 0%,
+    rgba(192, 82, 168, 0.86) 52%,
+    rgba(116, 62, 178, 0.88) 100%
+  );
+  border: 1px solid rgba(0, 245, 212, 0.52);
+  box-shadow:
+    5px 5px 0 rgba(0, 245, 212, 0.36),
+    0 18px 42px rgba(9, 5, 20, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  font-family: var(--vw-font-pixel);
 }
 
-.vw-cassette-label {
+/* 随三频道遥控器同步变换播放器气氛色 */
+html[data-vw-channel='sunset'] .vw-player-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 148, 114, 0.9) 0%,
+    rgba(242, 96, 152, 0.88) 55%,
+    rgba(154, 72, 186, 0.9) 100%
+  );
+  border-color: rgba(255, 209, 102, 0.6);
+  box-shadow: 5px 5px 0 rgba(255, 190, 92, 0.4), 0 18px 42px rgba(9, 5, 20, 0.62);
+}
+
+html[data-vw-channel='matrix'] .vw-player-card {
+  color: #e6fff2;
+  background: linear-gradient(
+    135deg,
+    rgba(8, 56, 32, 0.92) 0%,
+    rgba(6, 36, 22, 0.94) 60%,
+    rgba(3, 22, 13, 0.96) 100%
+  );
+  border-color: rgba(0, 255, 136, 0.6);
+  box-shadow: 5px 5px 0 rgba(0, 255, 136, 0.34), 0 18px 42px rgba(0, 0, 0, 0.72);
+}
+
+/* 蒸汽波极细扫纹叠加质感 */
+.vw-player-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.06) 0 1px,
+    transparent 1px 4px
+  );
+}
+
+.vw-player-card.is-open {
+  display: block;
+  animation: vwPopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vw-player-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+}
+
+/* 左侧方形大封面 + 可开关霓虹频谱底纹 */
+.vw-player-cover-wrap {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.38);
+  box-shadow: 0 8px 20px rgba(15, 7, 34, 0.42);
+  background: linear-gradient(135deg, #251347, #ff2a85);
+}
+
+.vw-player-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s ease;
+}
+
+.vw-player-card.is-spinning .vw-player-cover-img {
+  transform: scale(1.06);
+}
+
+.vw-player-cover-tag {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 2px 5px;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  color: var(--vw-cyan);
+  background: rgba(9, 5, 20, 0.68);
+  border: 1px solid rgba(0, 245, 212, 0.45);
+  border-radius: 4px;
+  backdrop-filter: blur(4px);
+}
+
+#vw-audio-viz {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 36px;
+  display: block;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgba(9, 5, 20, 0.58) 100%);
+  transition: opacity 0.2s ease;
+}
+
+.vw-player-card.hide-viz #vw-audio-viz {
+  opacity: 0;
+}
+
+/* 右侧控制区 */
+.vw-player-right {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+/* 右上角迷你胶囊工具栏 */
+.vw-player-topbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.vw-player-pillbar {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(6px);
+}
+
+html[data-vw-channel='matrix'] .vw-player-pillbar {
+  background: rgba(0, 255, 136, 0.14);
+  border-color: rgba(0, 255, 136, 0.38);
+}
+
+.vw-pill-ico {
+  width: 22px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 0.78rem;
+  border-radius: 999px;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.vw-pill-ico:hover,
+.vw-pill-ico.is-on {
+  background: rgba(255, 255, 255, 0.28);
+  opacity: 1;
+}
+
+.vw-pill-sep {
+  width: 1px;
+  height: 11px;
+  margin: 0 2px;
+  background: rgba(28, 16, 48, 0.22);
+}
+
+html[data-vw-channel='matrix'] .vw-pill-sep {
+  background: rgba(0, 255, 136, 0.35);
+}
+
+/* 歌曲标题 + 爱心 */
+.vw-player-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vw-player-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.vw-player-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, #000 84%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 84%, transparent 100%);
+}
+
+.vw-player-artist {
   font-size: 0.72rem;
-  color: var(--vw-gold);
-  margin-bottom: 8px;
+  opacity: 0.78;
+  margin-top: 2px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.vw-cassette-reels {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  background: rgba(0, 0, 0, 0.45);
-  border: 1px solid rgba(0, 245, 212, 0.35);
-  padding: 8px 6px;
-  border-radius: 3px;
-  margin-bottom: 8px;
-}
-
-.vw-reel {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 3px dashed var(--vw-cyan);
-  box-shadow: inset 0 0 0 6px rgba(255, 42, 133, 0.35), 0 0 10px rgba(0, 245, 212, 0.4);
-  position: relative;
-}
-
-.vw-reel::after {
-  content: '';
-  position: absolute;
-  inset: 9px;
-  border-radius: 50%;
-  background: var(--vw-pink);
-}
-
-.vw-cassette-deck.is-spinning .vw-reel {
-  animation: vwReelSpin 2.6s linear infinite;
-}
-
-@keyframes vwReelSpin {
-  to { transform: rotate(360deg); }
-}
-
-.vw-tape-bridge {
-  width: 64px;
-  height: 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.25);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-  background: repeating-linear-gradient(90deg, rgba(0, 245, 212, 0.35) 0 4px, transparent 4px 8px);
-}
-
-#vw-audio-viz {
-  width: 100%;
-  height: 44px;
-  display: block;
-  background: rgba(6, 3, 16, 0.75);
-  border: 1px solid rgba(0, 245, 212, 0.25);
-  border-radius: 2px;
-}
-
-.vw-tape-controls {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 8px;
-}
-
-.vw-tape-controls button {
-  flex: 1;
-  padding: 6px 4px;
-  font-family: var(--vw-font-pixel);
-  font-size: 0.72rem;
-  color: #ffffff;
-  background: rgba(155, 93, 229, 0.28);
-  border: 1px solid var(--vw-cyan);
-  border-radius: 3px;
+.vw-player-heart {
+  border: none;
+  background: transparent;
+  color: rgba(28, 16, 48, 0.82);
+  font-size: 1.05rem;
+  line-height: 1;
+  padding: 2px 3px;
   cursor: pointer;
+  transition: transform 0.18s ease, color 0.18s ease;
 }
 
-.vw-tape-controls button:hover {
-  background: var(--vw-pink);
+html[data-vw-channel='matrix'] .vw-player-heart {
+  color: rgba(230, 255, 242, 0.78);
 }
 
-.vw-tape-vol {
+.vw-player-heart:hover {
+  transform: scale(1.18);
+}
+
+.vw-player-heart.is-loved {
+  color: #00f5d4;
+  text-shadow: 0 0 10px rgba(0, 245, 212, 0.85);
+}
+
+/* 发光进度条行 */
+.vw-player-progress-row {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 8px;
-  font-size: 0.7rem;
-  color: var(--vw-cyan);
+  font-size: 0.66rem;
+  opacity: 0.85;
 }
 
-.vw-tape-vol input[type='range'] {
+.vw-player-time {
+  min-width: 30px;
+  font-variant-numeric: tabular-nums;
+}
+
+.vw-player-trackbar {
+  position: relative;
   flex: 1;
-  accent-color: var(--vw-pink);
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.34);
   cursor: pointer;
+  overflow: hidden;
+}
+
+.vw-player-trackfill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffffff 0%, #00f5d4 100%);
+  box-shadow: 0 0 10px rgba(0, 245, 212, 0.75);
+  transition: width 0.25s linear;
+}
+
+/* 底部 5 键主控制栏（居中饱满大圆播放键） */
+.vw-player-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 2px;
+  position: relative;
+}
+
+.vw-ctrl-icon {
+  border: none;
+  background: transparent;
+  color: inherit;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 0.88rem;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: transform 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+}
+
+.vw-ctrl-icon:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.22);
+  transform: scale(1.08);
+}
+
+.vw-ctrl-icon.is-active {
+  color: #00f5d4;
+  text-shadow: 0 0 8px rgba(0, 245, 212, 0.8);
+  opacity: 1;
+}
+
+.vw-play-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 245, 212, 0.72);
+  background: #140c29;
+  color: #ffffff;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 5px 16px rgba(14, 8, 30, 0.5), 0 0 14px rgba(0, 245, 212, 0.35);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.vw-play-circle:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(14, 8, 30, 0.6), 0 0 18px rgba(0, 245, 212, 0.72);
+}
+
+.vw-play-circle:active {
+  transform: scale(0.96);
+}
+
+/* 悬浮弹出小音量栏 */
+.vw-vol-popover {
+  position: absolute;
+  right: 0;
+  bottom: 36px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(14, 8, 30, 0.92);
+  border: 1px solid var(--vw-cyan);
+  box-shadow: 3px 3px 0 var(--vw-pink);
+  display: none;
+  align-items: center;
+  gap: 6px;
+  z-index: 6;
+}
+
+.vw-vol-popover.is-open {
+  display: flex;
+}
+
+.vw-vol-popover input[type='range'] {
+  width: 82px;
+  accent-color: var(--vw-cyan);
+  cursor: pointer;
+}
+
+/* 可展开迷你歌单抽屉（为明天加真实 MP3 提前备好） */
+.vw-playlist-drawer {
+  position: relative;
+  z-index: 1;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.35);
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 132px;
+  overflow-y: auto;
+}
+
+.vw-playlist-drawer.is-open {
+  display: flex;
+}
+
+.vw-pl-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  font-size: 0.72rem;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.vw-pl-item:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.vw-pl-item.is-current {
+  background: rgba(20, 12, 41, 0.82);
+  color: #00f5d4;
+  border-color: rgba(0, 245, 212, 0.55);
+}
+
+@media screen and (max-width: 440px) {
+  .vw-player-card { padding: 11px; border-radius: 16px; }
+  .vw-player-cover-wrap { width: 92px; height: 92px; }
 }
 
 /* ==================== 4. 文章底霓虹信号点赞 + 一键复制分享条 ==================== */
