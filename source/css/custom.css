@@ -1,113 +1,678 @@
-/* ==========================================================
- * EiMoe (eimoe.cn) 定制精致星夜二次元毛玻璃美化样式
- * 全面兼容亮色 / 暗黑双模式，保持轻盈流畅零卡顿
- * ========================================================== */
+/* ============================================================================
+ * ＥＩＭＯＥ // ＶＡＰＯＲＷＡＶＥ １９９５ — 全站去模板化深度美学重塑
+ * 融合日系蒸汽波霓虹色板 × 复古 90s 系统窗格 × 轻盈 CRT 氛围 × 高可读性排版
+ * ============================================================================ */
 
 :root {
-  --eimoe-accent: #8b5cf6;
-  --eimoe-accent-hover: #ec4899;
-  --eimoe-card-bg: rgba(255, 255, 255, 0.84);
-  --eimoe-card-border: rgba(139, 92, 246, 0.14);
-  --eimoe-card-shadow: 0 8px 28px rgba(109, 40, 217, 0.08);
-  --eimoe-card-hover-shadow: 0 14px 36px rgba(139, 92, 246, 0.18);
+  --vw-pink: #ff2a85;
+  --vw-cyan: #00f5d4;
+  --vw-purple: #9b5de5;
+  --vw-gold: #ffbe0b;
+  --vw-font-display: 'Orbitron', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  --vw-font-mono: 'Share Tech Mono', 'Consolas', 'Courier New', monospace;
+
+  /* 亮色模式：梦幻马卡龙粉青蒸汽波（拒绝平庸白底） */
+  --vw-bg-base: #f7ecff;
+  --vw-bg-grid-line: rgba(155, 93, 229, 0.11);
+  --vw-surface: rgba(255, 251, 255, 0.88);
+  --vw-surface-solid: #fffaff;
+  --vw-border: rgba(255, 42, 133, 0.34);
+  --vw-border-hover: rgba(0, 196, 176, 0.85);
+  --vw-shadow-hard: 5px 5px 0 rgba(0, 212, 190, 0.32), 0 12px 30px rgba(155, 93, 229, 0.12);
+  --vw-shadow-hover: 7px 7px 0 rgba(255, 42, 133, 0.38), 0 16px 38px rgba(155, 93, 229, 0.22);
+  --vw-text: #271542;
+  --vw-text-muted: #6c528f;
+  --vw-nav-bg: rgba(252, 240, 255, 0.82);
+  --vw-winbar: linear-gradient(90deg, #ff2a85 0%, #9b5de5 55%, #00d4c8 100%);
+  --vw-scanline-opacity: 0.025;
 }
 
 [data-theme='dark'] {
-  --eimoe-card-bg: rgba(22, 24, 38, 0.80);
-  --eimoe-card-border: rgba(167, 139, 250, 0.18);
-  --eimoe-card-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
-  --eimoe-card-hover-shadow: 0 14px 36px rgba(139, 92, 246, 0.25);
+  /* 暗黑模式（默认）：午夜霓虹赛博蒸汽波 */
+  --vw-bg-base: #090514;
+  --vw-bg-grid-line: rgba(0, 245, 212, 0.085);
+  --vw-surface: rgba(18, 11, 36, 0.84);
+  --vw-surface-solid: #140c29;
+  --vw-border: rgba(0, 245, 212, 0.28);
+  --vw-border-hover: rgba(255, 42, 133, 0.82);
+  --vw-shadow-hard: 5px 5px 0 rgba(255, 42, 133, 0.28), 0 14px 36px rgba(0, 0, 0, 0.55);
+  --vw-shadow-hover: 7px 7px 0 rgba(0, 245, 212, 0.36), 0 0 28px rgba(255, 42, 133, 0.26);
+  --vw-text: #efe9ff;
+  --vw-text-muted: #b4a3d8;
+  --vw-nav-bg: rgba(11, 6, 24, 0.80);
+  --vw-winbar: linear-gradient(90deg, #ff2a85 0%, #7b2cbf 52%, #00f5d4 100%);
+  --vw-scanline-opacity: 0.045;
 }
 
-/* 首页文章卡片、正文页卡片与侧边栏卡片：精致圆角 + 轻毛玻璃 + 优雅微浮 */
-#recent-posts > .recent-post-item,
-#aside-content .card-widget,
-.layout > div:first-child:not(.recent-posts) {
-  border-radius: 16px !important;
-  background: var(--eimoe-card-bg) !important;
-  backdrop-filter: blur(12px) saturate(135%);
-  -webkit-backdrop-filter: blur(12px) saturate(135%);
-  border: 1px solid var(--eimoe-card-border);
-  box-shadow: var(--eimoe-card-shadow) !important;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.28s ease,
-              border-color 0.28s ease !important;
+/* ==================== 1. 全站复古网格 + 霓虹极光氛围底色 ==================== */
+body {
+  background-color: var(--vw-bg-base) !important;
+  background-image:
+    radial-gradient(ellipse 68% 45% at 14% 22%, rgba(255, 42, 133, 0.16), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 88% 72%, rgba(0, 245, 212, 0.14), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 50% 98%, rgba(155, 93, 229, 0.18), transparent 70%),
+    linear-gradient(var(--vw-bg-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--vw-bg-grid-line) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px !important;
+  background-attachment: fixed !important;
+  color: var(--vw-text);
 }
 
-#recent-posts > .recent-post-item:hover,
-#aside-content .card-widget:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--eimoe-card-hover-shadow) !important;
-  border-color: rgba(167, 139, 250, 0.38);
+/* 极轻 CRT 电视扫描线氛围层（不干扰阅读、零点击阻塞） */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: var(--vw-scanline-opacity);
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.65) 0px,
+    rgba(0, 0, 0, 0.65) 1px,
+    transparent 1px,
+    transparent 4px
+  );
 }
 
-/* 顶部固定导航栏毛玻璃质感 */
+#web_bg {
+  display: none !important;
+}
+
+/* 选中文字变成蒸汽洋红反色 */
+::selection {
+  background: var(--vw-pink) !important;
+  color: #ffffff !important;
+}
+
+/* ==================== 2. 顶部霓虹激光玻璃导航栏 ==================== */
+#page-header #nav {
+  padding: 0 28px;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
 #page-header.nav-fixed #nav {
-  background: rgba(255, 255, 255, 0.78) !important;
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-  box-shadow: 0 4px 20px rgba(109, 40, 217, 0.08);
+  background: var(--vw-nav-bg) !important;
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border-bottom: 1px solid rgba(0, 245, 212, 0.25);
+  box-shadow: 0 4px 24px rgba(155, 93, 229, 0.22);
 }
 
-[data-theme='dark'] #page-header.nav-fixed #nav {
-  background: rgba(18, 20, 32, 0.78) !important;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+/* 导航栏底部霓虹激光细线 */
+#page-header.nav-fixed #nav::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--vw-cyan), var(--vw-purple), var(--vw-pink), var(--vw-gold), var(--vw-cyan));
+  background-size: 260% 100%;
+  animation: vwLaserSlide 8s linear infinite;
 }
 
-/* 首页大标题柔光质感，在星空封面上更清晰梦幻 */
-#site-title {
-  text-shadow: 0 4px 20px rgba(15, 23, 42, 0.55), 0 0 28px rgba(167, 139, 250, 0.35);
-  letter-spacing: 0.04em;
+#nav .site-name {
+  font-family: var(--vw-font-display);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #00f5d4 0%, #f5d0fe 48%, #ff2a85 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  text-shadow: none !important;
+  filter: drop-shadow(0 0 8px rgba(255, 42, 133, 0.45));
 }
 
-#site-subtitle {
-  text-shadow: 0 2px 12px rgba(15, 23, 42, 0.65);
+#nav .menus_items .site-page {
+  font-family: var(--vw-font-mono), 'Microsoft YaHei', sans-serif;
+  letter-spacing: 0.06em;
+  font-weight: 600;
 }
 
-/* 侧边栏作者头像增加淡淡星夜光环 */
-#aside-content .card-info .avatar-img {
-  border: 3px solid rgba(167, 139, 250, 0.45);
-  box-shadow: 0 4px 18px rgba(139, 92, 246, 0.28);
+#nav .menus_items .site-page::after {
+  background: linear-gradient(90deg, var(--vw-cyan), var(--vw-pink)) !important;
+  height: 2px !important;
+  box-shadow: 0 0 8px var(--vw-cyan);
 }
 
-/* 侧边栏 Follow / GitHub 按钮改星夜紫粉渐变 */
-#aside-content .card-info #card-info-btn {
-  border-radius: 10px;
-  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 55%, #ec4899 100%) !important;
-  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.32);
+#nav a:hover {
+  color: var(--vw-cyan) !important;
+  text-shadow: 0 0 10px rgba(0, 245, 212, 0.65);
 }
 
-#aside-content .card-info #card-info-btn:hover {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
-}
-
-/* 首页封面微暗柔化遮罩，确保导航文字和标题始终高对比度 */
+/* ==================== 3. 首屏 Hero：蒸汽波落日封面 + Glitch 故障大标题 + VHS 氛围 ==================== */
 #page-header.full_page::before {
   background: linear-gradient(
     180deg,
-    rgba(15, 18, 36, 0.32) 0%,
-    rgba(15, 18, 36, 0.18) 50%,
-    rgba(15, 18, 36, 0.42) 100%
+    rgba(9, 5, 20, 0.42) 0%,
+    rgba(16, 8, 36, 0.24) 46%,
+    rgba(9, 5, 20, 0.88) 100%
   ) !important;
 }
 
-/* 页脚柔和星夜渐变 */
-#footer {
-  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%) !important;
+/* 首页底部与网格底色无缝融合光晕 */
+#page-header.full_page::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 110px;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, var(--vw-bg-base) 100%);
+  z-index: 1;
 }
 
-/* 滚动条细腻粉紫配色 */
+#page-header #site-info {
+  z-index: 2;
+}
+
+/* RGB 双色立体色散 + 微妙故障律动标题 */
+#page-header.full_page #site-title {
+  font-family: var(--vw-font-display) !important;
+  font-size: clamp(2.8rem, 7vw, 5.2rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #ffffff !important;
+  text-shadow:
+    -3px 0 0 rgba(0, 245, 212, 0.92),
+    3px 0 0 rgba(255, 42, 133, 0.92),
+    0 0 26px rgba(155, 93, 229, 0.8),
+    0 8px 30px rgba(9, 5, 20, 0.85) !important;
+  animation: vwGlitchBreath 5.5s infinite;
+}
+
+/* 复古终端磨砂副标题胶囊条 */
+#page-header.full_page #site-subtitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 10px 22px;
+  border-radius: 4px;
+  background: rgba(12, 7, 28, 0.68);
+  border: 1px solid rgba(0, 245, 212, 0.55);
+  box-shadow:
+    4px 4px 0 rgba(255, 42, 133, 0.52),
+    inset 0 0 18px rgba(0, 245, 212, 0.12);
+  backdrop-filter: blur(10px);
+  font-family: var(--vw-font-mono), 'Microsoft YaHei', sans-serif !important;
+  font-size: 1.05rem !important;
+  letter-spacing: 0.08em;
+  color: #f8f5ff !important;
+}
+
+#page-header.full_page #site-subtitle::before {
+  content: 'REC ●';
+  font-family: var(--vw-font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--vw-pink);
+  text-shadow: 0 0 10px var(--vw-pink);
+  animation: vwBlink 1.3s steps(2, start) infinite;
+}
+
+#scroll-down {
+  z-index: 2;
+}
+
+#scroll-down i {
+  color: var(--vw-cyan) !important;
+  text-shadow: 0 0 14px var(--vw-cyan), 0 0 24px var(--vw-pink);
+}
+
+/* VHS 实时录像角标（由 custom.js 挂载到首页） */
+.vw-vhs-hud {
+  position: absolute;
+  left: 28px;
+  bottom: 34px;
+  z-index: 3;
+  font-family: var(--vw-font-mono);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  letter-spacing: 0.14em;
+  color: rgba(0, 245, 212, 0.92);
+  text-shadow: 0 0 10px rgba(0, 245, 212, 0.65), 1px 1px 0 rgba(255, 42, 133, 0.7);
+  background: rgba(10, 6, 24, 0.48);
+  border-left: 3px solid var(--vw-pink);
+  padding: 6px 12px;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.vw-vhs-hud .vw-hud-row {
+  display: block;
+}
+
+/* ==================== 4. 彻底去模板化：复古 90s 系统窗口化卡片 ==================== */
+#recent-posts .recent-post-item,
+#aside-content .card-widget,
+.layout > div:first-child:not(.recent-posts) {
+  position: relative;
+  border-radius: 6px !important;
+  background: var(--vw-surface) !important;
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  border: 1px solid var(--vw-border) !important;
+  box-shadow: var(--vw-shadow-hard) !important;
+  overflow: hidden !important;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s ease,
+              border-color 0.25s ease !important;
+}
+
+/* 复古 90s 渐变系统窗口顶部标题栏（右侧带像素风控制点） */
+#recent-posts .recent-post-item::before,
+#aside-content .card-widget::before,
+.layout > div:first-child:not(.recent-posts)::before {
+  content: 'EIMOE.SYS // 1995';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 26px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  font-family: var(--vw-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 4px rgba(9, 5, 20, 0.55);
+  background: var(--vw-winbar);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* 复古窗口右上角三枚经典迷你控制方块 */
+#recent-posts .recent-post-item::after,
+#aside-content .card-widget::after,
+.layout > div:first-child:not(.recent-posts)::after {
+  content: '─  □  ×';
+  position: absolute;
+  top: 0;
+  right: 10px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  font-family: var(--vw-font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.92);
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* 不同卡片专属窗口文件名，仪式感爆棚 */
+#aside-content .card-info::before { content: 'USER_PROFILE.EXE'; }
+#aside-content .card-announcement::before { content: 'BROADCAST.FM'; }
+#aside-content .card-recent-post::before { content: 'RECENT_TAPES.LOG'; }
+#aside-content .card-categories::before { content: 'CHANNELS.DIR'; }
+#aside-content .card-tags::before { content: 'KEYWORDS.DAT'; }
+#aside-content .card-archives::before { content: 'TIMELINE.ARC'; }
+#aside-content .card-webinfo::before { content: 'SYSTEM_STAT.INF'; }
+#aside-content #card-toc::before { content: 'INDEX_MAP.TOC'; }
+#recent-posts .recent-post-item::before { content: 'POST_FEED.MD'; }
+#post::before { content: 'ARTICLE_VIEWER.EXE'; }
+#page::before { content: 'CHANNEL_PAGE.HTM'; }
+
+/* 为顶部 26px 窗口栏精准留出安全内边距，绝不遮挡文字与图片 */
+#aside-content .card-widget {
+  padding-top: 44px !important;
+}
+
+.layout > div:first-child:not(.recent-posts) {
+  padding-top: 52px !important;
+}
+
+#recent-posts .recent-post-item {
+  padding-top: 26px !important;
+}
+
+#recent-posts .recent-post-item:hover,
+#aside-content .card-widget:hover {
+  transform: translate(-2px, -3px);
+  border-color: var(--vw-border-hover) !important;
+  box-shadow: var(--vw-shadow-hover) !important;
+}
+
+/* ==================== 5. 首页宽幅文章卡片视觉精调 ==================== */
+#recent-posts .recent-post-item .post_cover {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--vw-border);
+}
+
+#recent-posts .recent-post-item .post_cover img.post-bg {
+  filter: saturate(1.12) contrast(1.04);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease !important;
+}
+
+#recent-posts .recent-post-item:hover .post_cover img.post-bg {
+  transform: scale(1.05);
+  filter: saturate(1.24) contrast(1.08);
+}
+
+#recent-posts .recent-post-item .recent-post-info .article-title {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--vw-text) !important;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+#recent-posts .recent-post-item .recent-post-info .article-title:hover {
+  color: var(--vw-cyan) !important;
+  text-shadow: 0 0 12px rgba(0, 245, 212, 0.55);
+}
+
+#recent-posts .recent-post-item .article-meta-wrap {
+  font-family: var(--vw-font-mono), 'Microsoft YaHei', sans-serif;
+  color: var(--vw-text-muted) !important;
+}
+
+#recent-posts .recent-post-item .article-meta-wrap i {
+  color: var(--vw-pink);
+}
+
+/* ==================== 6. Stocking 专属站长卡片 ==================== */
+#aside-content .card-info .avatar-img {
+  padding: 3px;
+  border: none !important;
+  background: linear-gradient(135deg, var(--vw-cyan), var(--vw-purple), var(--vw-pink), var(--vw-gold));
+  background-size: 220% 220%;
+  animation: vwGradientFlow 5s ease infinite;
+  box-shadow: 0 0 22px rgba(255, 42, 133, 0.45), 0 0 14px rgba(0, 245, 212, 0.35);
+}
+
+#aside-content .card-info .avatar-img img {
+  border-radius: 50%;
+  border: 2px solid var(--vw-surface-solid);
+}
+
+#aside-content .card-info .author-info-name {
+  font-family: var(--vw-font-display);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  margin-top: 8px;
+  background: linear-gradient(90deg, var(--vw-cyan), #f0abfc, var(--vw-pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+#aside-content .card-info .author-info-description {
+  color: var(--vw-text-muted);
+  font-size: 0.88rem;
+}
+
+/* 像素立体硬阴影 GitHub 按钮 */
+#aside-content .card-info #card-info-btn {
+  border-radius: 4px !important;
+  font-family: var(--vw-font-mono), 'Microsoft YaHei', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: linear-gradient(135deg, var(--vw-pink) 0%, #9b5de5 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 4px 4px 0 var(--vw-cyan) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+#aside-content .card-info #card-info-btn::before {
+  display: none !important;
+}
+
+#aside-content .card-info #card-info-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--vw-cyan), 0 0 18px rgba(255, 42, 133, 0.55) !important;
+}
+
+#aside-content .card-info #card-info-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--vw-cyan) !important;
+}
+
+/* 侧边栏标题与标签徽章 */
+#aside-content .item-headline {
+  font-family: var(--vw-font-mono), 'Microsoft YaHei', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border-bottom: 1px dashed var(--vw-border);
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+#aside-content .item-headline i {
+  color: var(--vw-cyan) !important;
+  text-shadow: 0 0 8px rgba(0, 245, 212, 0.55);
+}
+
+#aside-content .card-tag-cloud a {
+  display: inline-block;
+  margin: 3px 4px;
+  padding: 2px 9px !important;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 245, 212, 0.35);
+  background: rgba(155, 93, 229, 0.12);
+  font-family: var(--vw-font-mono), 'Microsoft YaHei', sans-serif;
+  font-size: 0.85em !important;
+  color: var(--vw-text) !important;
+  transition: all 0.2s ease;
+}
+
+#aside-content .card-tag-cloud a:hover {
+  background: var(--vw-pink);
+  border-color: var(--vw-cyan);
+  color: #ffffff !important;
+  box-shadow: 2px 2px 0 var(--vw-cyan);
+  transform: translateY(-1px);
+}
+
+/* ==================== 7. 正文页、标题、引用块、代码块与友链 ==================== */
+#article-container h2 {
+  padding-bottom: 8px;
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(90deg, var(--vw-cyan), var(--vw-pink), transparent) 1;
+}
+
+#article-container h2::before {
+  content: '▸ ';
+  color: var(--vw-cyan);
+  text-shadow: 0 0 8px var(--vw-cyan);
+}
+
+#article-container blockquote {
+  border-left: 4px solid var(--vw-pink) !important;
+  background: rgba(155, 93, 229, 0.12) !important;
+  border-radius: 0 6px 6px 0;
+  box-shadow: inset 0 0 18px rgba(255, 42, 133, 0.08);
+}
+
+#article-container figure.highlight {
+  border-radius: 6px !important;
+  border: 1px solid rgba(0, 245, 212, 0.32) !important;
+  box-shadow: 4px 4px 0 rgba(155, 93, 229, 0.35) !important;
+}
+
+#article-container a {
+  color: var(--vw-cyan);
+}
+
+[data-theme='light'] #article-container a {
+  color: #c026d3;
+}
+
+#article-container a:hover {
+  color: var(--vw-pink) !important;
+  text-decoration: underline wavy var(--vw-cyan);
+}
+
+/* 友链卡片蒸汽波风格 */
+.flink .flink-list > .flink-list-item {
+  border-radius: 6px !important;
+  background: rgba(155, 93, 229, 0.10) !important;
+  border: 1px solid var(--vw-border) !important;
+  box-shadow: 3px 3px 0 rgba(0, 245, 212, 0.28);
+}
+
+.flink .flink-list > .flink-list-item:hover {
+  background: linear-gradient(135deg, rgba(255, 42, 133, 0.25), rgba(0, 245, 212, 0.18)) !important;
+  border-color: var(--vw-cyan) !important;
+  box-shadow: 5px 5px 0 var(--vw-pink);
+  transform: translate(-2px, -2px);
+}
+
+/* ==================== 8. 页脚与右下角复古霓虹按钮 ==================== */
+#footer {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(9, 5, 20, 0.92) 0%, rgba(28, 12, 54, 0.96) 100%) !important;
+  border-top: 2px solid var(--vw-pink);
+  box-shadow: 0 -6px 32px rgba(255, 42, 133, 0.24);
+}
+
+#footer::before {
+  background:
+    linear-gradient(rgba(0, 245, 212, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 42, 133, 0.12) 1px, transparent 1px) !important;
+  background-size: 32px 32px !important;
+  opacity: 0.7;
+}
+
+.vw-footer-signal {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 4px 12px;
+  font-family: var(--vw-font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  color: var(--vw-cyan);
+  border: 1px solid rgba(0, 245, 212, 0.45);
+  background: rgba(9, 5, 20, 0.65);
+  text-shadow: 0 0 8px rgba(0, 245, 212, 0.6);
+}
+
+/* 右下角悬浮按钮 */
+#rightside > div > button,
+#rightside > div > a {
+  border-radius: 4px !important;
+  background: rgba(20, 12, 41, 0.9) !important;
+  border: 1px solid var(--vw-cyan) !important;
+  color: var(--vw-cyan) !important;
+  box-shadow: 3px 3px 0 var(--vw-pink);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease !important;
+}
+
+#rightside > div > button:hover,
+#rightside > div > a:hover {
+  background: var(--vw-pink) !important;
+  color: #ffffff !important;
+  border-color: var(--vw-gold) !important;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--vw-cyan);
+}
+
+/* 滚动条 */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #8b5cf6, #ec4899);
-  border-radius: 999px;
+  background: linear-gradient(180deg, var(--vw-cyan), var(--vw-purple), var(--vw-pink));
+  border-radius: 0;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(139, 92, 246, 0.06);
+  background: var(--vw-bg-base);
+}
+
+/* ==================== 9. 鼠标点击青粉霓虹涟漪 ==================== */
+.vw-click-ripple {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  margin-top: -7px;
+  border-radius: 50%;
+  border: 2px solid var(--vw-cyan);
+  box-shadow: 0 0 12px var(--vw-cyan), inset 0 0 8px var(--vw-pink);
+  pointer-events: none;
+  z-index: 9999;
+  animation: vwRippleOut 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ==================== 10. 关键帧动效 ==================== */
+@keyframes vwLaserSlide {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 260% 50%; }
+}
+
+@keyframes vwGradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes vwBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.25; }
+}
+
+@keyframes vwGlitchBreath {
+  0%, 92%, 100% {
+    transform: translate(0, 0);
+    text-shadow:
+      -3px 0 0 rgba(0, 245, 212, 0.92),
+      3px 0 0 rgba(255, 42, 133, 0.92),
+      0 0 26px rgba(155, 93, 229, 0.8),
+      0 8px 30px rgba(9, 5, 20, 0.85);
+  }
+  94% {
+    transform: translate(-2px, 1px) skewX(-2deg);
+    text-shadow:
+      -5px 0 0 rgba(0, 245, 212, 1),
+      5px 0 0 rgba(255, 42, 133, 1),
+      0 0 34px rgba(255, 190, 11, 0.75);
+  }
+  96% {
+    transform: translate(2px, -1px) skewX(1.5deg);
+    text-shadow:
+      4px 0 0 rgba(0, 245, 212, 0.95),
+      -4px 0 0 rgba(255, 42, 133, 0.95),
+      0 0 30px rgba(155, 93, 229, 0.9);
+  }
+}
+
+@keyframes vwRippleOut {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.95;
+    border-color: var(--vw-cyan);
+  }
+  100% {
+    transform: scale(4.2);
+    opacity: 0;
+    border-color: var(--vw-pink);
+  }
+}
+
+/* 移动端响应式保护：保持清爽不拥挤 */
+@media screen and (max-width: 768px) {
+  .vw-vhs-hud {
+    left: 14px;
+    bottom: 24px;
+    font-size: 0.72rem;
+    padding: 4px 8px;
+  }
+  #page-header.full_page #site-subtitle {
+    padding: 8px 14px;
+    font-size: 0.88rem !important;
+  }
 }
