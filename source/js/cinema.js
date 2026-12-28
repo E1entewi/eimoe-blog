@@ -380,10 +380,13 @@
     });
 
     saveBtn.addEventListener('click', function () {
+      var epRaw = (epInput.value || '').trim().replace(/\/+$/, '');
+      if (epRaw && !/^https?:\/\//i.test(epRaw)) epRaw = 'https://' + epRaw;
+      epInput.value = epRaw;
       var rp = (rootInput.value || '/').trim() || '/';
       if (rp[0] !== '/') rp = '/' + rp;
       cfg = {
-        endpoint: (epInput.value || '').trim(),
+        endpoint: epRaw,
         pass: (passInput.value || '').trim(),
         rootPath: rp
       };

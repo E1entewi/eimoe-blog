@@ -19,12 +19,9 @@
  * 6. 打开 https://eimoe.cn/cinema/ 点「⚙ 连接 123 云盘」填入 https://pan.eimoe.cn 和密码即可！
  */
 
-const ALLOWED_ORIGINS = ['https://eimoe.cn', 'https://www.eimoe.cn', 'http://localhost:4000'];
-
 function corsHeaders(origin) {
-  const allow = ALLOWED_ORIGINS.includes(origin) ? origin : 'https://eimoe.cn';
   return {
-    'Access-Control-Allow-Origin': allow,
+    'Access-Control-Allow-Origin': origin || '*',
     'Access-Control-Allow-Methods': 'GET, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, X-Cinema-Pass',
     'Cache-Control': 'no-store'
@@ -154,13 +151,15 @@ export default {
         const encoded = encodeWebDavPath(reqPath);
         const target = baseDav + (encoded === '/' ? '/' : encoded + '/');
 
+        const propfindBody = '<?xml version="1.0" encoding="utf-8"?><D:propfind xmlns:D="DAV:"><D:allprop/></D:propfind>';
         const res = await fetch(target, {
           method: 'PROPFIND',
           headers: {
             'Authorization': auth,
             'Depth': '1',
             'Content-Type': 'application/xml; charset=utf-8'
-          }
+          },
+          body: propfindBody
         });
 
         if (!res.ok && res.status !== 207) {
