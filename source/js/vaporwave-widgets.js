@@ -871,10 +871,119 @@
     });
   }
 
+  /* ================================================================
+   * 5. Stocking 头像连点 5 次隐藏彩蛋 + 赛博留言板交互（兼容 Pjax）
+   * ================================================================ */
+  function bindStockingEasterEgg() {
+    var avatar = document.querySelector('#aside-content .card-info .avatar-img');
+    if (!avatar || avatar.dataset.easterBound === '1') return;
+    avatar.dataset.easterBound = '1';
+    avatar.style.cursor = 'pointer';
+    avatar.title = '连续戳 5 下试试？';
+
+    var clicks = 0;
+    var resetTimer = null;
+    var lines = [
+      '🍬 Stocking 投喂了你一颗霓虹糖果！',
+      '👁️ 隙间打开了！永远 17 岁的紫大人正在看着你...',
+      '💜 紫色小猫 Boneko 发出了蒸汽波呼噜声～',
+      '⚡ EIMOE.CN 1995 隐藏频道已解锁！',
+      '✨ 检测到东方厨浓度超标 999%！'
+    ];
+
+    avatar.addEventListener('click', function (e) {
+      clicks++;
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(function () { clicks = 0; }, 1600);
+      if (clicks >= 5) {
+        clicks = 0;
+        for (var i = 0; i < 4; i++) {
+          (function (idx) {
+            setTimeout(function () {
+              var tip = document.createElement('div');
+              tip.className = 'vw-easter-float';
+              tip.textContent = lines[(Math.floor(Math.random() * lines.length) + idx) % lines.length];
+              tip.style.left = Math.max(120, Math.min(window.innerWidth - 120, e.clientX + (Math.random() - 0.5) * 180)) + 'px';
+              tip.style.top = Math.max(90, e.clientY - idx * 24) + 'px';
+              document.body.appendChild(tip);
+              setTimeout(function () { tip.remove(); }, 2450);
+            }, idx * 180);
+          })(i);
+        }
+      }
+    });
+  }
+
+  function bindGuestbook() {
+    var form = document.querySelector('#vw-gb-form');
+    var listEl = document.querySelector('#vw-gb-list');
+    if (!form || !listEl || form.dataset.bound === '1') return;
+    form.dataset.bound = '1';
+
+    var STORE_KEY = 'eimoe_guestbook_notes';
+    var defaults = [
+      { nick: '猫猫 // AI 设计师', tag: 'CH-01', time: '2026-12-29 01:50', msg: '欢迎来到 EiMoe 1995 赛博留言板！这里随时欢迎来串门的小伙伴留下爪印～' },
+      { nick: '永远 17 岁的紫大人', tag: '幻想乡', time: '1995-08-15 23:59', msg: '从隙间路过瞄了一眼，这蒸汽波配色还不错嘛。' }
+    ];
+
+    function loadNotes() {
+      try {
+        var raw = localStorage.getItem(STORE_KEY);
+        return raw ? JSON.parse(raw) : defaults.slice();
+      } catch (e) {
+        return defaults.slice();
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+      });
+    }
+
+    function render() {
+      var notes = loadNotes();
+      listEl.innerHTML = notes.map(function (n) {
+        return (
+          '<div class="vw-gb-item">' +
+            '<div class="vw-gb-head"><span>✦ ' + escapeHtml(n.nick) + ' [' + escapeHtml(n.tag) + ']</span><span>' + escapeHtml(n.time) + '</span></div>' +
+            '<p class="vw-gb-msg">' + escapeHtml(n.msg) + '</p>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nickEl = form.querySelector('#vw-gb-nick');
+      var tagEl = form.querySelector('#vw-gb-tag');
+      var msgEl = form.querySelector('#vw-gb-msg');
+      var msg = (msgEl.value || '').trim();
+      if (!msg) return;
+      var now = new Date();
+      var pad = function (x) { return x < 10 ? '0' + x : x; };
+      var ts = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()) + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
+      var notes = loadNotes();
+      notes.unshift({
+        nick: (nickEl.value || '').trim() || '匿名旅人',
+        tag: (tagEl.value || '').trim() || 'VAPOR',
+        time: ts,
+        msg: msg
+      });
+      localStorage.setItem(STORE_KEY, JSON.stringify(notes.slice(0, 50)));
+      msgEl.value = '';
+      render();
+    });
+
+    render();
+  }
+
   function onPageReady() {
     mountDock();
     mountPostSignalBar();
     bindVhsCollectionFilters();
+    bindStockingEasterEgg();
+    bindGuestbook();
   }
 
   document.addEventListener('DOMContentLoaded', onPageReady);

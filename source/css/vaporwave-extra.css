@@ -891,10 +891,454 @@ html[data-vw-channel='matrix'] .vw-player-heart {
   border-radius: 4px;
 }
 
+/* ==================== 7. 蒸汽波扫雷、赛博留言板、Stocking 彩蛋与爆米花影院 ==================== */
+.vw-mine-wrap {
+  padding: 12px 6px 6px;
+}
+
+.vw-mine-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.vw-mine-toolbar .vw-arcade-tab {
+  padding: 6px 12px;
+  font-size: 0.76rem;
+}
+
+.vw-mine-grid {
+  display: grid;
+  gap: 4px;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 10px;
+  background: rgba(12, 6, 28, 0.9);
+  border: 1px solid rgba(0, 245, 212, 0.35);
+  border-radius: 4px;
+}
+
+.vw-mine-cell {
+  aspect-ratio: 1 / 1;
+  min-height: 28px;
+  border: 1px solid rgba(0, 245, 212, 0.45);
+  background: linear-gradient(135deg, rgba(155, 93, 229, 0.38), rgba(255, 42, 133, 0.28));
+  color: #ffffff;
+  font-family: var(--vw-font-pixel);
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 3px;
+  cursor: pointer;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.3), inset -1px -1px 0 rgba(0, 0, 0, 0.45);
+  transition: background 0.12s ease, transform 0.1s ease;
+  padding: 0;
+}
+
+.vw-mine-cell:hover:not(.is-open) {
+  background: rgba(0, 245, 212, 0.32);
+  transform: scale(1.04);
+}
+
+.vw-mine-cell.is-open {
+  background: rgba(14, 9, 30, 0.95);
+  border-color: rgba(155, 93, 229, 0.25);
+  box-shadow: none;
+  cursor: default;
+}
+
+.vw-mine-cell.is-flag {
+  background: rgba(255, 42, 133, 0.55);
+  color: var(--vw-gold);
+  border-color: var(--vw-gold);
+  text-shadow: 0 0 8px var(--vw-gold);
+}
+
+.vw-mine-cell.is-boom {
+  background: #ff2a85;
+  color: #ffffff;
+  box-shadow: 0 0 14px #ff2a85;
+}
+
+.vw-mine-cell.n-1 { color: #00f5d4; }
+.vw-mine-cell.n-2 { color: #34d399; }
+.vw-mine-cell.n-3 { color: #ff5e9c; }
+.vw-mine-cell.n-4 { color: #c084fc; }
+.vw-mine-cell.n-5 { color: #ffbe0b; }
+.vw-mine-cell.n-6 { color: #38bdf8; }
+.vw-mine-cell.n-7 { color: #f43f5e; }
+.vw-mine-cell.n-8 { color: #ffffff; }
+
+/* Stocking 头像连点彩蛋漂浮文字 */
+.vw-easter-float {
+  position: fixed;
+  z-index: 10030;
+  pointer-events: none;
+  font-family: var(--vw-font-pixel);
+  font-size: 0.9rem;
+  color: #ffffff;
+  padding: 5px 12px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgba(255, 42, 133, 0.92), rgba(155, 93, 229, 0.92));
+  border: 1px solid var(--vw-cyan);
+  box-shadow: 3px 3px 0 var(--vw-cyan);
+  animation: vwEasterFly 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes vwEasterFly {
+  0% { opacity: 0; transform: translate(-50%, 10px) scale(0.85); }
+  15% { opacity: 1; transform: translate(-50%, -18px) scale(1.02); }
+  80% { opacity: 1; transform: translate(-50%, -72px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -105px) scale(0.95); }
+}
+
+/* 赛博留言板 (/guestbook/) */
+.vw-gb-shell {
+  font-family: var(--vw-font-pixel);
+}
+
+.vw-gb-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: rgba(155, 93, 229, 0.12);
+  border: 1px solid var(--vw-border);
+  border-radius: 6px;
+  margin-bottom: 18px;
+}
+
+.vw-gb-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.vw-gb-input,
+.vw-gb-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  font-family: var(--vw-font-pixel);
+  font-size: 0.84rem;
+  color: var(--vw-text);
+  background: rgba(12, 6, 28, 0.72);
+  border: 1px solid rgba(0, 245, 212, 0.36);
+  border-radius: 4px;
+  outline: none;
+}
+
+[data-theme='light'] .vw-gb-input,
+[data-theme='light'] .vw-gb-textarea {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.vw-gb-input:focus,
+.vw-gb-textarea:focus {
+  border-color: var(--vw-pink);
+  box-shadow: 0 0 10px rgba(255, 42, 133, 0.3);
+}
+
+.vw-gb-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vw-gb-item {
+  padding: 12px 15px;
+  background: rgba(18, 11, 36, 0.72);
+  border: 1px solid var(--vw-border);
+  border-left: 4px solid var(--vw-cyan);
+  border-radius: 4px;
+}
+
+[data-theme='light'] .vw-gb-item {
+  background: rgba(255, 250, 255, 0.92);
+}
+
+.vw-gb-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--vw-cyan);
+  margin-bottom: 6px;
+}
+
+.vw-gb-msg {
+  font-family: 'Microsoft YaHei', sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--vw-text);
+  margin: 0;
+}
+
+/* ==================== 8. 爆米花风蒸汽波看番影院 (/cinema/) ==================== */
+.vw-cinema-shell {
+  font-family: var(--vw-font-pixel);
+}
+
+.vw-cinema-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  background: rgba(155, 93, 229, 0.14);
+  border: 1px solid var(--vw-border);
+  border-radius: 6px;
+}
+
+.vw-cinema-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--vw-cyan);
+}
+
+.vw-cinema-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vw-cinema-search {
+  padding: 6px 12px;
+  font-family: var(--vw-font-pixel);
+  font-size: 0.8rem;
+  color: var(--vw-text);
+  background: rgba(12, 6, 28, 0.78);
+  border: 1px solid rgba(0, 245, 212, 0.42);
+  border-radius: 4px;
+  width: 190px;
+}
+
+[data-theme='light'] .vw-cinema-search {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+/* 爆米花式海报墙网格 */
+.vw-poster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 18px;
+}
+
+.vw-poster-card {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(14, 8, 30, 0.9);
+  border: 1px solid var(--vw-border);
+  box-shadow: 4px 4px 0 rgba(0, 245, 212, 0.25);
+  cursor: pointer;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.vw-poster-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--vw-pink);
+  box-shadow: 6px 6px 0 var(--vw-pink), 0 0 24px rgba(0, 245, 212, 0.32);
+}
+
+.vw-poster-art {
+  aspect-ratio: 2 / 3;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px;
+  color: #ffffff;
+  background-size: cover;
+  background-position: center;
+}
+
+.vw-poster-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(9, 5, 20, 0.18) 0%, rgba(9, 5, 20, 0.08) 45%, rgba(9, 5, 20, 0.92) 100%);
+}
+
+.vw-poster-badges {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.66rem;
+}
+
+.vw-poster-badges span {
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: rgba(9, 5, 20, 0.78);
+  border: 1px solid rgba(0, 245, 212, 0.55);
+  color: var(--vw-cyan);
+}
+
+.vw-poster-badges .vw-res-badge {
+  border-color: rgba(255, 190, 11, 0.7);
+  color: var(--vw-gold);
+}
+
+.vw-poster-bottom {
+  position: relative;
+  z-index: 2;
+}
+
+.vw-poster-name {
+  font-size: 0.92rem;
+  line-height: 1.35;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.vw-poster-sub {
+  margin-top: 4px;
+  font-size: 0.7rem;
+  color: #cbbbe8;
+}
+
+/* 影院播放大厅视图 */
+.vw-theater-view {
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding: 16px;
+  background: rgba(10, 5, 24, 0.92);
+  border: 1px solid var(--vw-cyan);
+  border-radius: 8px;
+  box-shadow: 6px 6px 0 rgba(255, 42, 133, 0.42);
+}
+
+.vw-theater-view.is-open {
+  display: flex;
+}
+
+.vw-theater-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.vw-theater-title {
+  font-size: 1.05rem;
+  color: var(--vw-cyan);
+}
+
+.vw-video-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #04020a;
+  border: 1px solid rgba(255, 42, 133, 0.48);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.vw-video-frame video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #000000;
+}
+
+.vw-video-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 20px;
+  color: #e4d9ff;
+  background: radial-gradient(circle at center, rgba(155, 93, 229, 0.25), rgba(6, 3, 14, 0.96));
+}
+
+.vw-video-placeholder.is-hidden {
+  display: none;
+}
+
+.vw-ext-players {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: #cbbbe8;
+}
+
+.vw-ep-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 8px;
+}
+
+.vw-ep-btn {
+  padding: 8px 10px;
+  font-family: var(--vw-font-pixel);
+  font-size: 0.78rem;
+  color: #eee6ff;
+  background: rgba(155, 93, 229, 0.16);
+  border: 1px solid rgba(0, 245, 212, 0.32);
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vw-ep-btn:hover,
+.vw-ep-btn.is-active {
+  background: linear-gradient(135deg, var(--vw-pink), var(--vw-purple));
+  border-color: var(--vw-cyan);
+  color: #ffffff;
+  box-shadow: 3px 3px 0 var(--vw-cyan);
+}
+
+/* 123 云盘 302 接口配置面板 */
+.vw-pan-config {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  margin-bottom: 18px;
+  background: rgba(12, 6, 28, 0.94);
+  border: 1px solid var(--vw-pink);
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 var(--vw-cyan);
+}
+
+.vw-pan-config.is-open {
+  display: flex;
+}
+
+.vw-pan-help {
+  font-family: 'Microsoft YaHei', sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.7;
+  color: #d7c7f5;
+  margin: 0;
+}
+
 @media screen and (max-width: 768px) {
   .vw-arcade-pad { display: grid; }
   .vw-dock-wrap { left: 10px; bottom: 10px; }
   .vw-mini-win { width: 268px; }
+}
+
+@media screen and (max-width: 640px) {
+  .vw-gb-row { grid-template-columns: 1fr; }
+  .vw-poster-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
 }
 
 /* ==================== 6. VHS 录像带追番 & 收藏墙 (/collection/) ==================== */

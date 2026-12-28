@@ -1,0 +1,85 @@
+---
+title: 爆米花看番影院 // CINEMA 302
+date: 2026-12-29 01:52:00
+comments: false
+---
+
+{% raw %}
+<div class="vw-cinema-shell">
+  <div class="vw-cinema-toolbar">
+    <div class="vw-cinema-status">
+      <span class="vw-dock-dot"></span>
+      <span id="vw-cinema-mode-label">演示片库模式 // 待连接 123 云盘 302</span>
+    </div>
+    <div class="vw-cinema-tools">
+      <input class="vw-cinema-search" id="vw-cinema-search" type="text" placeholder="搜索番剧名称...">
+      <button class="vw-arcade-tab" id="vw-btn-quick-play" style="padding:6px 12px;font-size:0.78rem;">▶ 直链速播</button>
+      <button class="vw-arcade-tab is-active" id="vw-btn-pan-cfg" style="padding:6px 12px;font-size:0.78rem;">⚙ 连接 123 云盘</button>
+    </div>
+  </div>
+
+  <!-- 123 云盘 302 Worker 接口配置面板 -->
+  <div class="vw-pan-config" id="vw-pan-config">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="color:var(--vw-cyan);">📡 接入你的 123 云盘 302 边缘接口（像网易爆米花一样直链秒播）</strong>
+      <button class="vw-mini-close" id="vw-pan-cfg-close">×</button>
+    </div>
+    <p class="vw-pan-help">
+      原理：通过你自己的 Cloudflare Worker 代理鉴权（密钥加密存在 Cloudflare 后台，绝不暴露给前端），点播视频时 Worker 直接返回 <code>HTTP 302</code> 跳转至 123 云盘官方高速 CDN，<strong>0 消耗博客服务器流量</strong>！<br>
+      遇到浏览器不兼容的 <code>MKV / H.265 / ASS 特效字幕</code> 番剧，点下方 <strong>PotPlayer / VLC / IINA</strong> 按钮即可把 302 直链一键丢给本地播放器 4K 满速硬解～
+    </p>
+    <div class="vw-gb-row">
+      <input class="vw-gb-input" id="vw-pan-endpoint" type="text" placeholder="Worker 接口地址（如 https://pan.eimoe.cn）">
+      <input class="vw-gb-input" id="vw-pan-pass" type="password" placeholder="你的私人影院访问密码">
+    </div>
+    <div class="vw-gb-row">
+      <input class="vw-gb-input" id="vw-pan-root" type="text" placeholder="123 云盘番剧根目录 ID（默认 0 为网盘根目录）">
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="vw-like-btn" id="vw-pan-save" style="flex:1;">✓ 保存并拉取 123 番剧库</button>
+        <button class="vw-share-btn" id="vw-pan-demo">切回演示库</button>
+      </div>
+    </div>
+    <div style="border-top:1px dashed rgba(0,245,212,0.3);padding-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+      <input class="vw-gb-input" id="vw-direct-url" type="text" style="flex:1;min-width:220px;" placeholder="或者粘贴任意 MP4 / 123 云盘 302 直链立即测试播放...">
+      <button class="vw-like-btn" id="vw-direct-go">▶ 立刻开播</button>
+    </div>
+  </div>
+
+  <!-- 影院播放大厅视图 -->
+  <div class="vw-theater-view" id="vw-theater-view">
+    <div class="vw-theater-head">
+      <div>
+        <div class="vw-theater-title" id="vw-th-title">正在播放</div>
+        <div style="font-size:0.74rem;color:#b4a3d8;margin-top:3px;" id="vw-th-ep-name">选择下方剧集开始播放</div>
+      </div>
+      <button class="vw-share-btn" id="vw-th-close">✕ 返回海报墙</button>
+    </div>
+
+    <div class="vw-video-frame">
+      <video id="vw-video" controls playsinline preload="metadata"></video>
+      <div class="vw-video-placeholder" id="vw-video-placeholder">
+        <div style="font-size:1.1rem;color:var(--vw-cyan);">🎬 EIMOE 302 THEATER READY</div>
+        <div style="font-size:0.84rem;max-width:440px;line-height:1.7;" id="vw-ph-msg">
+          当前为演示海报卡片。点击右上角「连接 123 云盘」接入你的专属 302 接口，或点击「直链速播」粘贴视频直链即可立刻观看！
+        </div>
+      </div>
+    </div>
+
+    <div class="vw-ext-players">
+      <span>MKV / ASS 字幕推荐外呼本地播放器：</span>
+      <button class="vw-arcade-tab" id="vw-ext-pot" style="padding:4px 10px;font-size:0.74rem;">▶ PotPlayer</button>
+      <button class="vw-arcade-tab" id="vw-ext-vlc" style="padding:4px 10px;font-size:0.74rem;">▶ VLC</button>
+      <button class="vw-arcade-tab" id="vw-ext-iina" style="padding:4px 10px;font-size:0.74rem;">▶ IINA (Mac)</button>
+      <button class="vw-arcade-tab" id="vw-ext-copy" style="padding:4px 10px;font-size:0.74rem;">⧉ 复制 302 直链</button>
+    </div>
+
+    <div>
+      <div style="font-size:0.78rem;color:var(--vw-gold);margin-bottom:8px;">▸ 剧集列表（自动记忆上次播放进度）</div>
+      <div class="vw-ep-grid" id="vw-ep-grid"></div>
+    </div>
+  </div>
+
+  <!-- 爆米花式海报墙 -->
+  <div class="vw-poster-grid" id="vw-poster-grid"></div>
+</div>
+{% endraw %}
