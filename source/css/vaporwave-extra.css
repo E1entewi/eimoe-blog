@@ -1,0 +1,697 @@
+/* ============================================================================
+ * EiMoe 1995 蒸汽波赛博乐园扩展样式表
+ * 包含：3 频道电视切台换肤、像素星尘、迷你磁带机、午夜街机厅、VHS 藏馆与点赞条
+ * ============================================================================ */
+
+/* ==================== 1. 三频道电视切台氛围变量 ==================== */
+/* CH-02：樱花落日黄昏频道 */
+html[data-vw-channel='sunset'] {
+  --vw-pink: #ff5e9c;
+  --vw-cyan: #ffbe5c;
+  --vw-purple: #c77dff;
+  --vw-gold: #ffd166;
+  --vw-bg-base: #1a0b24;
+  --vw-bg-grid-line: rgba(255, 190, 92, 0.09);
+  --vw-surface: rgba(34, 15, 46, 0.86);
+  --vw-surface-solid: #220f2e;
+  --vw-border: rgba(255, 158, 100, 0.36);
+  --vw-border-hover: rgba(255, 94, 156, 0.88);
+  --vw-winbar: linear-gradient(90deg, #ff7b54 0%, #ff5e9c 55%, #c77dff 100%);
+  --vw-nav-bg: rgba(28, 12, 38, 0.84);
+}
+
+/* CH-03：90s 黑客绿屏老终端频道 */
+html[data-vw-channel='matrix'] {
+  --vw-pink: #00ff88;
+  --vw-cyan: #66ffb2;
+  --vw-purple: #00cc66;
+  --vw-gold: #b8ffda;
+  --vw-bg-base: #041009;
+  --vw-bg-grid-line: rgba(0, 255, 136, 0.08);
+  --vw-surface: rgba(6, 22, 13, 0.88);
+  --vw-surface-solid: #06160d;
+  --vw-border: rgba(0, 255, 136, 0.36);
+  --vw-border-hover: rgba(102, 255, 178, 0.9);
+  --vw-shadow-hard: 5px 5px 0 rgba(0, 255, 136, 0.22), 0 12px 32px rgba(0, 0, 0, 0.65);
+  --vw-shadow-hover: 7px 7px 0 rgba(0, 255, 136, 0.4), 0 0 24px rgba(0, 255, 136, 0.25);
+  --vw-winbar: linear-gradient(90deg, #006633 0%, #00aa55 60%, #00ff88 100%);
+  --vw-nav-bg: rgba(4, 16, 9, 0.86);
+  --vw-text: #d9ffe8;
+  --vw-text-muted: #78c99a;
+}
+
+/* 扫描线强度动态开关 */
+html[data-vw-crt='off'] body::after { opacity: 0 !important; }
+html[data-vw-crt='high'] body::after { opacity: 0.11 !important; }
+
+/* 切台瞬间电视雪花转场层 */
+.vw-static-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 10020;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.22) 0 2px, rgba(0, 0, 0, 0.28) 2px 4px),
+    linear-gradient(90deg, rgba(0, 245, 212, 0.25), rgba(255, 42, 133, 0.25));
+  animation: vwTvFlash 0.32s steps(4, end) forwards;
+}
+
+@keyframes vwTvFlash {
+  0% { opacity: 0.92; transform: scaleY(1.04); }
+  50% { opacity: 0.55; transform: scaleY(0.98); }
+  100% { opacity: 0; transform: scaleY(1); }
+}
+
+/* 轻量像素星尘画布 */
+#vw-starfield-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+/* ==================== 2. 左下角悬浮小挂件停靠栏（遥控器 + 磁带机） ==================== */
+.vw-dock-wrap {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 9990;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: var(--vw-font-pixel);
+}
+
+.vw-dock-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vw-dock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  font-family: var(--vw-font-pixel);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  background: rgba(14, 8, 30, 0.9);
+  border: 1px solid var(--vw-cyan);
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 var(--vw-pink);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+  backdrop-filter: blur(10px);
+}
+
+.vw-dock-btn:hover {
+  transform: translate(-1px, -2px);
+  background: rgba(255, 42, 133, 0.85);
+  box-shadow: 4px 4px 0 var(--vw-cyan);
+}
+
+.vw-dock-btn.is-playing {
+  border-color: var(--vw-gold);
+  box-shadow: 3px 3px 0 var(--vw-cyan), 0 0 14px rgba(255, 42, 133, 0.55);
+}
+
+.vw-dock-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--vw-cyan);
+  box-shadow: 0 0 8px var(--vw-cyan);
+}
+
+.vw-dock-btn.is-playing .vw-dock-dot {
+  background: var(--vw-pink);
+  box-shadow: 0 0 10px var(--vw-pink);
+  animation: vwBlink 1s steps(2, start) infinite;
+}
+
+/* 复古迷你弹出窗口（遥控器 / 磁带机共用） */
+.vw-mini-win {
+  width: 292px;
+  background: rgba(15, 9, 32, 0.95);
+  border: 1px solid var(--vw-cyan);
+  border-radius: 5px;
+  box-shadow: 5px 5px 0 rgba(255, 42, 133, 0.55), 0 14px 36px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  backdrop-filter: blur(16px);
+  color: #f4eeff;
+  display: none;
+}
+
+.vw-mini-win.is-open {
+  display: block;
+  animation: vwPopIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes vwPopIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.vw-mini-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  background: var(--vw-winbar);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+}
+
+.vw-mini-close {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  font-family: var(--vw-font-pixel);
+  font-size: 0.72rem;
+  line-height: 1;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+
+.vw-mini-body {
+  padding: 12px;
+}
+
+/* 遥控器按钮群 */
+.vw-ctrl-label {
+  font-size: 0.72rem;
+  color: var(--vw-cyan);
+  margin: 0 0 7px;
+  letter-spacing: 0.08em;
+}
+
+.vw-ch-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.vw-ch-btn,
+.vw-toggle-btn {
+  width: 100%;
+  text-align: left;
+  padding: 7px 10px;
+  font-family: var(--vw-font-pixel);
+  font-size: 0.76rem;
+  color: #eee6ff;
+  background: rgba(155, 93, 229, 0.15);
+  border: 1px solid rgba(0, 245, 212, 0.28);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.vw-ch-btn:hover,
+.vw-toggle-btn:hover {
+  border-color: var(--vw-pink);
+  background: rgba(255, 42, 133, 0.24);
+}
+
+.vw-ch-btn.is-active,
+.vw-toggle-btn.is-active {
+  background: linear-gradient(90deg, rgba(255, 42, 133, 0.42), rgba(0, 245, 212, 0.28));
+  border-color: var(--vw-cyan);
+  color: #ffffff;
+  box-shadow: 2px 2px 0 var(--vw-cyan);
+}
+
+.vw-toggle-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+/* ==================== 3. 像素双滚轮磁带机 + 实时频谱 ==================== */
+.vw-cassette-deck {
+  background: linear-gradient(135deg, #251347 0%, #140b29 100%);
+  border: 1px solid rgba(255, 42, 133, 0.45);
+  border-radius: 4px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.vw-cassette-label {
+  font-size: 0.72rem;
+  color: var(--vw-gold);
+  margin-bottom: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vw-cassette-reels {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(0, 245, 212, 0.35);
+  padding: 8px 6px;
+  border-radius: 3px;
+  margin-bottom: 8px;
+}
+
+.vw-reel {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px dashed var(--vw-cyan);
+  box-shadow: inset 0 0 0 6px rgba(255, 42, 133, 0.35), 0 0 10px rgba(0, 245, 212, 0.4);
+  position: relative;
+}
+
+.vw-reel::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: var(--vw-pink);
+}
+
+.vw-cassette-deck.is-spinning .vw-reel {
+  animation: vwReelSpin 2.6s linear infinite;
+}
+
+@keyframes vwReelSpin {
+  to { transform: rotate(360deg); }
+}
+
+.vw-tape-bridge {
+  width: 64px;
+  height: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  background: repeating-linear-gradient(90deg, rgba(0, 245, 212, 0.35) 0 4px, transparent 4px 8px);
+}
+
+#vw-audio-viz {
+  width: 100%;
+  height: 44px;
+  display: block;
+  background: rgba(6, 3, 16, 0.75);
+  border: 1px solid rgba(0, 245, 212, 0.25);
+  border-radius: 2px;
+}
+
+.vw-tape-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.vw-tape-controls button {
+  flex: 1;
+  padding: 6px 4px;
+  font-family: var(--vw-font-pixel);
+  font-size: 0.72rem;
+  color: #ffffff;
+  background: rgba(155, 93, 229, 0.28);
+  border: 1px solid var(--vw-cyan);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.vw-tape-controls button:hover {
+  background: var(--vw-pink);
+}
+
+.vw-tape-vol {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 0.7rem;
+  color: var(--vw-cyan);
+}
+
+.vw-tape-vol input[type='range'] {
+  flex: 1;
+  accent-color: var(--vw-pink);
+  cursor: pointer;
+}
+
+/* ==================== 4. 文章底霓虹信号点赞 + 一键复制分享条 ==================== */
+.vw-post-signal-bar {
+  margin: 28px 0 12px;
+  padding: 16px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(155, 93, 229, 0.12);
+  border: 1px dashed var(--vw-cyan);
+  border-radius: 5px;
+  font-family: var(--vw-font-pixel);
+}
+
+.vw-signal-text {
+  font-size: 0.86rem;
+  color: var(--vw-text);
+}
+
+.vw-signal-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vw-like-btn,
+.vw-share-btn {
+  padding: 7px 14px;
+  font-family: var(--vw-font-pixel);
+  font-size: 0.8rem;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--vw-pink), var(--vw-purple));
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 var(--vw-cyan);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.vw-share-btn {
+  background: rgba(18, 11, 36, 0.85);
+  border-color: var(--vw-cyan);
+  box-shadow: 3px 3px 0 var(--vw-pink);
+}
+
+.vw-like-btn:hover,
+.vw-share-btn:hover {
+  transform: translate(-1px, -2px);
+}
+
+.vw-like-btn.is-liked {
+  background: linear-gradient(135deg, #ff2a85, #ffbe0b);
+  box-shadow: 3px 3px 0 var(--vw-cyan), 0 0 16px rgba(255, 42, 133, 0.65);
+}
+
+/* ==================== 5. 午夜街机厅 (/arcade/) ==================== */
+.vw-arcade-shell {
+  max-width: 780px;
+  margin: 0 auto;
+  font-family: var(--vw-font-pixel);
+}
+
+.vw-arcade-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.vw-arcade-tab {
+  padding: 9px 16px;
+  font-family: var(--vw-font-pixel);
+  font-size: 0.86rem;
+  color: var(--vw-text);
+  background: rgba(155, 93, 229, 0.16);
+  border: 1px solid var(--vw-border);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.vw-arcade-tab.is-active {
+  background: linear-gradient(135deg, var(--vw-pink), var(--vw-purple));
+  color: #ffffff;
+  border-color: var(--vw-cyan);
+  box-shadow: 4px 4px 0 var(--vw-cyan);
+}
+
+.vw-arcade-cabinet {
+  background: #080412;
+  border: 2px solid var(--vw-cyan);
+  border-radius: 6px;
+  padding: 14px;
+  box-shadow: 6px 6px 0 rgba(255, 42, 133, 0.45), inset 0 0 28px rgba(0, 245, 212, 0.12);
+}
+
+.vw-arcade-hud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px dashed rgba(0, 245, 212, 0.35);
+  color: var(--vw-cyan);
+  font-size: 0.85rem;
+}
+
+.vw-arcade-hud strong {
+  color: var(--vw-gold);
+}
+
+.vw-arcade-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #06030e;
+  border: 1px solid rgba(255, 42, 133, 0.45);
+  overflow: hidden;
+  touch-action: none;
+}
+
+#vw-arcade-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.vw-arcade-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  padding: 20px;
+  background: rgba(8, 4, 18, 0.78);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+}
+
+.vw-arcade-overlay.is-hidden {
+  display: none;
+}
+
+.vw-arcade-overlay h3 {
+  margin: 0 !important;
+  font-family: var(--vw-font-display) !important;
+  font-size: 1.25rem;
+  color: var(--vw-cyan);
+  text-shadow: -2px 0 var(--vw-pink), 2px 0 var(--vw-purple);
+}
+
+.vw-arcade-overlay p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #e4d9ff;
+  max-width: 460px;
+  line-height: 1.7;
+}
+
+.vw-arcade-start {
+  padding: 10px 26px;
+  font-family: var(--vw-font-pixel);
+  font-size: 0.92rem;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--vw-pink), #9b5de5);
+  border: 1px solid var(--vw-cyan);
+  border-radius: 4px;
+  box-shadow: 4px 4px 0 var(--vw-cyan);
+  cursor: pointer;
+}
+
+.vw-arcade-start:hover {
+  transform: translate(-1px, -2px);
+  box-shadow: 6px 6px 0 var(--vw-cyan);
+}
+
+.vw-arcade-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: #cbbbe8;
+}
+
+.vw-arcade-pad {
+  display: none;
+  grid-template-columns: repeat(3, 52px);
+  gap: 6px;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.vw-arcade-pad button {
+  height: 44px;
+  font-family: var(--vw-font-pixel);
+  font-size: 1rem;
+  color: var(--vw-cyan);
+  background: rgba(20, 12, 41, 0.92);
+  border: 1px solid var(--vw-cyan);
+  border-radius: 4px;
+}
+
+@media screen and (max-width: 768px) {
+  .vw-arcade-pad { display: grid; }
+  .vw-dock-wrap { left: 10px; bottom: 10px; }
+  .vw-mini-win { width: 268px; }
+}
+
+/* ==================== 6. VHS 录像带追番 & 收藏墙 (/collection/) ==================== */
+.vw-vhs-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 22px;
+}
+
+.vw-vhs-filter {
+  padding: 6px 14px;
+  font-family: var(--vw-font-pixel);
+  font-size: 0.82rem;
+  color: var(--vw-text);
+  background: rgba(155, 93, 229, 0.14);
+  border: 1px solid var(--vw-border);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.vw-vhs-filter.is-active,
+.vw-vhs-filter:hover {
+  background: var(--vw-pink);
+  color: #ffffff;
+  border-color: var(--vw-cyan);
+  box-shadow: 3px 3px 0 var(--vw-cyan);
+}
+
+.vw-vhs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.vw-vhs-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: rgba(14, 8, 30, 0.88);
+  border: 1px solid var(--vw-border);
+  border-left: 10px solid var(--vw-pink);
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 4px 4px 0 rgba(0, 245, 212, 0.3);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+[data-theme='light'] .vw-vhs-card {
+  background: rgba(255, 250, 255, 0.94);
+}
+
+.vw-vhs-card:hover {
+  transform: translate(-2px, -5px) rotate(-0.6deg);
+  border-color: var(--vw-cyan);
+  box-shadow: 7px 7px 0 var(--vw-pink), 0 0 22px rgba(0, 245, 212, 0.28);
+}
+
+.vw-vhs-card.is-hidden {
+  display: none;
+}
+
+.vw-vhs-cover {
+  height: 112px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  color: #ffffff;
+  font-family: var(--vw-font-pixel);
+}
+
+.vw-vhs-tape-id {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  opacity: 0.9;
+  display: flex;
+  justify-content: space-between;
+}
+
+.vw-vhs-badge {
+  background: rgba(9, 5, 20, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  padding: 1px 6px;
+  font-size: 0.68rem;
+}
+
+.vw-vhs-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+.vw-vhs-info {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.vw-vhs-stars {
+  font-family: var(--vw-font-pixel);
+  font-size: 0.8rem;
+  color: var(--vw-gold);
+  letter-spacing: 0.12em;
+}
+
+.vw-vhs-note {
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--vw-text-muted);
+  margin: 0;
+}
+
+.vw-vhs-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.vw-vhs-tags span {
+  font-family: var(--vw-font-pixel);
+  font-size: 0.7rem;
+  padding: 2px 7px;
+  border-radius: 2px;
+  border: 1px solid rgba(0, 245, 212, 0.38);
+  color: var(--vw-cyan);
+  background: rgba(0, 245, 212, 0.08);
+}
+
+[data-theme='light'] .vw-vhs-tags span {
+  color: #7c3aed;
+  border-color: rgba(124, 58, 237, 0.35);
+}
