@@ -1,0 +1,113 @@
+/* ==========================================================
+ * EiMoe (eimoe.cn) 定制精致星夜二次元毛玻璃美化样式
+ * 全面兼容亮色 / 暗黑双模式，保持轻盈流畅零卡顿
+ * ========================================================== */
+
+:root {
+  --eimoe-accent: #8b5cf6;
+  --eimoe-accent-hover: #ec4899;
+  --eimoe-card-bg: rgba(255, 255, 255, 0.84);
+  --eimoe-card-border: rgba(139, 92, 246, 0.14);
+  --eimoe-card-shadow: 0 8px 28px rgba(109, 40, 217, 0.08);
+  --eimoe-card-hover-shadow: 0 14px 36px rgba(139, 92, 246, 0.18);
+}
+
+[data-theme='dark'] {
+  --eimoe-card-bg: rgba(22, 24, 38, 0.80);
+  --eimoe-card-border: rgba(167, 139, 250, 0.18);
+  --eimoe-card-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  --eimoe-card-hover-shadow: 0 14px 36px rgba(139, 92, 246, 0.25);
+}
+
+/* 首页文章卡片、正文页卡片与侧边栏卡片：精致圆角 + 轻毛玻璃 + 优雅微浮 */
+#recent-posts > .recent-post-item,
+#aside-content .card-widget,
+.layout > div:first-child:not(.recent-posts) {
+  border-radius: 16px !important;
+  background: var(--eimoe-card-bg) !important;
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  border: 1px solid var(--eimoe-card-border);
+  box-shadow: var(--eimoe-card-shadow) !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s ease,
+              border-color 0.28s ease !important;
+}
+
+#recent-posts > .recent-post-item:hover,
+#aside-content .card-widget:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--eimoe-card-hover-shadow) !important;
+  border-color: rgba(167, 139, 250, 0.38);
+}
+
+/* 顶部固定导航栏毛玻璃质感 */
+#page-header.nav-fixed #nav {
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: 0 4px 20px rgba(109, 40, 217, 0.08);
+}
+
+[data-theme='dark'] #page-header.nav-fixed #nav {
+  background: rgba(18, 20, 32, 0.78) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* 首页大标题柔光质感，在星空封面上更清晰梦幻 */
+#site-title {
+  text-shadow: 0 4px 20px rgba(15, 23, 42, 0.55), 0 0 28px rgba(167, 139, 250, 0.35);
+  letter-spacing: 0.04em;
+}
+
+#site-subtitle {
+  text-shadow: 0 2px 12px rgba(15, 23, 42, 0.65);
+}
+
+/* 侧边栏作者头像增加淡淡星夜光环 */
+#aside-content .card-info .avatar-img {
+  border: 3px solid rgba(167, 139, 250, 0.45);
+  box-shadow: 0 4px 18px rgba(139, 92, 246, 0.28);
+}
+
+/* 侧边栏 Follow / GitHub 按钮改星夜紫粉渐变 */
+#aside-content .card-info #card-info-btn {
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 55%, #ec4899 100%) !important;
+  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.32);
+}
+
+#aside-content .card-info #card-info-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+/* 首页封面微暗柔化遮罩，确保导航文字和标题始终高对比度 */
+#page-header.full_page::before {
+  background: linear-gradient(
+    180deg,
+    rgba(15, 18, 36, 0.32) 0%,
+    rgba(15, 18, 36, 0.18) 50%,
+    rgba(15, 18, 36, 0.42) 100%
+  ) !important;
+}
+
+/* 页脚柔和星夜渐变 */
+#footer {
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%) !important;
+}
+
+/* 滚动条细腻粉紫配色 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8b5cf6, #ec4899);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(139, 92, 246, 0.06);
+}

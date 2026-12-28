@@ -7,6 +7,7 @@ tags:
   - 建站记录
 categories:
   - 折腾日记
+cover: /img/banner.jpg
 description: 欢迎来到 eimoe.cn！记录个人博客正式开张，以及后续写文章、换头像和自动更新的极简备忘。
 ---
 
